@@ -14,7 +14,7 @@ Registro de versiones y verificación de integridad de las imágenes usadas en e
 
 Para ver la versión: menú **Ayuda → Acerca de VirtualBox**, o `VBoxManage --version`.
 
-## Kali Linux (cierre del 2 dic)
+## Kali Linux 
 
 | Campo | Valor |
 |---|---|
