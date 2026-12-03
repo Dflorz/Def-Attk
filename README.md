@@ -130,6 +130,8 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 ```
 .
 ├── README.md
+├── LICENSE             # licencia MIT
+├── ETICA.md            # aviso de uso ético
 ├── docs/
 │   ├── diagramas/          # .drawio y exportaciones PNG/SVG
 │   ├── guia-comandos.md    # guía de comandos Linux, Bash y redes
@@ -176,8 +178,9 @@ Este laboratorio es la base de un proyecto más grande con estas líneas:
 
 ## Autor
 
-Diego · Estudiante de ingeniería en ciberseguridad, Escuela Colombiana de Ingeniería. Proyecto personal de aprendizaje.
+Diego David · Estudiante de ingeniería en ciberseguridad, Escuela Colombiana de Ingeniería. Proyecto personal de aprendizaje.
 
-## Licencia
+## Licencia y uso ético
 
-Por definir (sugerencia: MIT para los scripts y CC BY 4.0 para la documentación).
+- **Licencia:** [MIT](LICENSE) © 2026 Diego David.
+- **Uso ético:** las condiciones de uso están en [ETICA.md](ETICA.md); amplían el aviso legal del inicio de este README.
