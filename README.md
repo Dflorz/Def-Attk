@@ -134,6 +134,7 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 │   ├── diagramas/          # .drawio y exportaciones PNG/SVG
 │   ├── guia-comandos.md    # guía de comandos Linux, Bash y redes
 │   ├── direccionamiento.md # plan de subredes e IPs
+│   ├── vms.md              # VMs, recursos, versiones y hashes de las ISOs
 │   └── notas/              # apuntes por día (2026-12-03.md, ...)
 ├── etapa1-redes-linux/
 │   └── entregable.md
@@ -142,7 +143,6 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 │   ├── analizador_logs.py
 │   └── README.md
 ├── lab/
-│   ├── vms.md              # VMs, recursos, versiones y hashes de las ISOs
 │   ├── firewall/           # export de configuración y reglas
 │   ├── servidor/           # sshd_config, jail.local de fail2ban, reglas ufw
 │   └── snapshots.md        # registro de snapshots
