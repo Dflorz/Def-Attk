@@ -8,9 +8,9 @@ Registro de versiones y verificación de integridad de las imágenes usadas en e
 
 | Campo | Valor |
 |---|---|
-| Sistema anfitrión | ____ |
-| Versión de VirtualBox | ____ |
-| Extension Pack instalado (sí/no, versión) | ____ |
+| Sistema anfitrión | Windows |
+| Versión de VirtualBox | 7.2.8 r173730 (Qt6.8.0 on windows) |
+| Extension Pack instalado (sí/no, versión) | No |
 
 Para ver la versión: menú **Ayuda → Acerca de VirtualBox**, o `VBoxManage --version`.
 
@@ -18,33 +18,14 @@ Para ver la versión: menú **Ayuda → Acerca de VirtualBox**, o `VBoxManage --
 
 | Campo | Valor |
 |---|---|
-| Nombre del archivo ISO | ____ |
-| Versión de Kali | ____ |
-| Fecha de descarga | ____ |
-| Fuente de descarga (URL) | ____ |
-| SHA256 calculado por mí | ____ |
-| SHA256 oficial (kali.org) | ____ |
-| ¿Coinciden? (sí/no) | ____ |
+| Nombre del archivo ISO | Proyecto |
+| Versión de Kali | 24.04.4 LTS |
+| Fecha de descarga | 26.12.2026 |
+| Fuente de descarga | https://www.kali.org/get-kali/#kali-virtual-machines) |
+| SHA256 calculado por mí | 84863C4FA46B2F1B29B152348583C6FB20F68F91971617C0D684E0EB163AAB6D |
+| SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d|
+| ¿Coinciden? (sí/no) | Si |
 
-### Cómo calcular el hash
-
-Linux o macOS:
-
-```bash
-sha256sum kali-linux-*.iso
-```
-
-Windows (PowerShell):
-
-```powershell
-Get-FileHash .\kali-linux-*.iso -Algorithm SHA256
-```
-
-### Dónde está el hash oficial
-
-En la página de descargas de kali.org, junto a cada imagen (enlace **sum**), o en el archivo `SHA256SUMS` de la carpeta de la versión en cdimage.kali.org. Compara los 64 caracteres completos, no solo el principio y el final.
-
-Si los hashes **no** coinciden: borra la ISO, vuelve a descargarla desde la fuente oficial y repite la verificación. No la instales.
 
 ## Demás VMs del laboratorio
 
@@ -54,10 +35,6 @@ Si los hashes **no** coinciden: borra la ISO, vuelve a descargarla desde la fuen
 | Ubuntu Server LTS | Servidor a defender | ____ | ____ | ____ | ____ | ____ | ____ |
 | Metasploitable 2 o DVWA | Máquina vulnerable | ____ | ____ | ____ | ____ | ____ | ____ |
 
-Notas:
-- Metasploitable 2 se distribuye como disco comprimido (.zip con .vmdk), no como ISO: anota el hash del archivo descargado. Si el sitio no publica hash oficial, escribe "no publicado" en esa columna.
-- DVWA es una aplicación web, no una VM: si la usas, anota la versión y la VM o contenedor donde la montas.
-
 ## Recursos asignados
 
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
@@ -66,5 +43,3 @@ Notas:
 | Kali | ____ | ____ | ____ | ____ |
 | Ubuntu Server | ____ | ____ | ____ | ____ |
 | Máquina vulnerable | ____ | ____ | ____ | ____ |
-
-La asignación orientativa está en el [README](../README.md#requisitos).
