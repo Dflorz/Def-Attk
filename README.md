@@ -125,7 +125,7 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 | 15 ene | Escenario 2 en la máquina vulnerable (p. ej. FTP) y bloqueo con firewall |
 | 16 ene | **Informe final** y repositorio |
 
-## Estructura del repositorio (sugerida)
+## Estructura del repositorio
 
 ```
 .

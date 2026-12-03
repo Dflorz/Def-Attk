@@ -3,3 +3,13 @@
 *.vdi
 *.vmdk
 *.vbox-prev
+
+# Capturas de red (pueden ser grandes; sube solo recortes pequeños con git add -f)
+*.pcap
+*.pcapng
+
+# Credenciales y llaves
+.env
+*.key
+*.pem
+id_rsa*
