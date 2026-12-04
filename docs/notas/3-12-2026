@@ -1,0 +1,53 @@
+**Duración:** 2 h
+**Objetivo:** practicar navegación, archivos, permisos y Git.
+
+1: Preparar el espacio
+
+git clone https://github.com/Dflorz/Def-Attk.git
+cd Def-Attk
+ls -la
+
+drwxrwxr-x 9 kali kali 4096 Dec  3 19:23 .
+drwxrwxr-x 3 kali kali 4096 Dec  3 19:23 ..
+drwxrwxr-x 4 kali kali 4096 Dec  3 19:23 docs
+drwxrwxr-x 4 kali kali 4096 Dec  3 19:23 escenarios
+drwxrwxr-x 2 kali kali 4096 Dec  3 19:23 etapa1-redes-linux
+-rw-rw-r-- 1 kali kali 1349 Dec  3 19:23 ETICA.md
+drwxrwxr-x 7 kali kali 4096 Dec  3 19:23 .git
+-rw-rw-r-- 1 kali kali  188 Dec  3 19:23 .gitignore
+drwxrwxr-x 2 kali kali 4096 Dec  3 19:23 informe
+drwxrwxr-x 4 kali kali 4096 Dec  3 19:23 lab
+-rw-rw-r-- 1 kali kali 1068 Dec  3 19:23 LICENSE
+-rw-rw-r-- 1 kali kali 9121 Dec  3 19:23 README.md
+drwxrwxr-x 2 kali kali 4096 Dec  3 19:23 scripts
+
+Archivos ocultos: .git .gitignore
+
+2: Crear la estructura
+
+mkdir -p docs diagramas scripts notas
+echo "# Scripts del laboratorio" > scripts/README.md
+echo "# Notas de sesión" > notas/README.md
+ls -R
+
+3: Permisos
+
+echo "usuario_practica: prueba123" > notas/credenciales-prueba.txt
+ls -l notas/credenciales-prueba.txt
+-rw-rw-r-- 1 kali kali 28 Dec  3 20:15 notas/credenciales-prueba.txt
+chmod 600 notas/credenciales-prueba.txt
+ls -l notas/credenciales-prueba.txt
+-rw------- 1 kali kali 28 Dec  3 20:15 notas/credenciales-prueba.txt
+ls -l -d scripts
+drwxrwxr-x 2 kali kali 4096 Dec  3 20:11 scripts
+chmod 755 scripts
+ls -ld scripts
+drwxr-xr-x 2 kali kali 4096 Dec  3 20:11 scripts
+
+4: Prueba de permisos
+
+chmod 750 notas
+sudo adduser practica
+sudo -u practica ls /home/kali/Def-Attk/notas
+sudo -u practica touch /home/kali/Def-Attk/notas/prueba.txt
+- Ambos comandos deben indicarle al usuario que esta accion esta denegada por falta de permisos
