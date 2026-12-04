@@ -1,0 +1,88 @@
+Nota del 3 de diciembre de 2026: Linux básico
+
+| | |
+|---|---|
+| **Duración** | 2 h |
+| **Objetivo** | Practicar navegación, archivos, permisos y Git. |
+
+## Contenido
+
+1.
+
+---
+
+## 1.Redirecciones
+
+
+
+```bash
+echo "hola" > prueba.txt       # > crea o REEMPLAZA el archivo
+echo "mundo" >> prueba.txt     # >> AGREGA al final
+cat prueba.txt
+ls /root 2> errores.txt        # 2> manda los errores a un archivo
+cat errores.txt                # verás "Permission denied"
+ls /etc > salida.txt 2>&1      # stdout y stderr juntos en un archivo
+```
+
+## 2.Pipes
+
+
+```bash
+ls -l /etc | wc -l             # cuántas líneas tiene el listado
+ps aux | grep bash             # procesos que contienen "bash"
+ls /etc | tee lista.txt | wc -l   # tee guarda y además pasa la salida
+```
+
+## 3.Crear datos de práctica
+
+
+```bash
+mkdir -p ~/lab/practica && cd ~/lab/practica
+for i in $(seq 1 30); do
+  ip="10.10.10.$((RANDOM % 3 + 10))"
+  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
+done
+echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log
+wc -l auth.log
+```
+
+## 4.grep: buscar
+
+
+```bash
+grep "Failed" auth.log          # líneas con la palabra
+grep -c "Failed" auth.log       # solo cuántas son
+grep -i "failed" auth.log       # sin distinguir mayúsculas
+grep -v "Failed" auth.log       # todo lo que NO contiene Failed
+grep -n "Accepted" auth.log     # con número de línea
+grep -E "Failed|Accepted" auth.log   # varias palabras (expresiones regulares)
+```
+
+## 5.awk: tomar columnas
+
+
+```bash
+awk '{print $11}' auth.log                  # la IP de cada línea
+awk '/Accepted/ {print $1, $2, $3, $9, $11}' auth.log   # solo accesos exitosos
+```
+```bash
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
+```
+
+## 6.sed: transformar texto
+
+
+```bash
+sed -n '1,3p' auth.log                       # muestra solo las líneas 1 a 3
+sed 's/Failed/FALLO/' auth.log | head -3     # reemplaza la primera ocurrencia en cada línea
+sed -E 's/10\.10\.10\./x.x.x./g' auth.log | head -3   # anonimiza la red
+```
+
+## 7.Entregable
+
+
+```bash
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt
+sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt
+cat reporte-anonimo.txt
+```
