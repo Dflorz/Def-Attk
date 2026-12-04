@@ -122,28 +122,3 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 | `$RANDOM` | Número aleatorio; con `%` se limita el rango. | `$((RANDOM % 3 + 10))` | [4 dic](notas/2026-12-04.md) |
 | `printf` | Da formato a un texto o número. | `printf %02d $i` | [4 dic](notas/2026-12-04.md) |
 
-## 12. Combinaciones usadas
-
-Top 5 de IP con intentos fallidos ([4 dic](notas/2026-12-04.md)):
-
-```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
-```
-
-Reporte anonimizado ([4 dic](notas/2026-12-04.md)):
-
-```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt
-sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt
-cat reporte-anonimo.txt
-```
-
-Generar un `auth.log` de práctica ([4 dic](notas/2026-12-04.md)):
-
-```bash
-mkdir -p ~/lab/practica && cd ~/lab/practica
-for i in $(seq 1 30); do
-  ip="10.10.10.$((RANDOM % 3 + 10))"
-  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
-done
-```
