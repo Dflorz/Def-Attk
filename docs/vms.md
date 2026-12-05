@@ -14,8 +14,8 @@ Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO
 
 | Campo | Valor |
 |---|---|
-| Nombre del archivo `.7z` | ____ (nombre exacto, p. ej. `kali-linux-2025.x-virtualbox-amd64.7z`) |
-| Versión de Kali | ____ (en la VM: `cat /etc/os-release`, campo `VERSION`) |
+| Nombre del archivo `.7z` | kali-linux-2026.3-virtualbox-amd64.7z|
+| Versión de Kali | 2026.3 |
 | Fecha de descarga | 2026-12-02 * |
 | Fuente de descarga | https://www.kali.org/get-kali/#kali-virtual-machines |
 | SHA256 calculado por mí | 84863C4FA46B2F1B29B152348583C6FB20F68F91971617C0D684E0EB163AAB6D |
