@@ -16,6 +16,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 10. [Ordenar y contar](#10-ordenar-y-contar)
 11. [Scripting en Bash](#11-scripting-en-bash)
 12. [Combinaciones usadas](#12-combinaciones-usadas)
+13. [PowerShell (anfitrión Windows)](#13-powershell-anfitrión-windows)
 
 ---
 
@@ -166,3 +167,12 @@ for i in $(seq 1 30); do
   echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
 done
 ```
+
+## 13. PowerShell (anfitrión Windows)
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `Get-ChildItem -Recurse -Filter` | Busca archivos y carpetas por nombre, entrando en subcarpetas (como `find`). | `Get-ChildItem -Path $HOME -Recurse -Filter "kali*"` | [2 dic](notas/2026-12-02.md) |
+| `-ErrorAction SilentlyContinue` | Oculta los errores (p. ej. carpetas sin permiso) y sigue (como `2>/dev/null`). | `... -ErrorAction SilentlyContinue` | [2 dic](notas/2026-12-02.md) |
+| `\| Select-Object` | Se queda solo con las columnas indicadas (como `awk '{print ...}'`). | `... \| Select-Object FullName, Length` | [2 dic](notas/2026-12-02.md) |
+| `Get-FileHash -Algorithm SHA256` | Calcula el hash de un archivo para verificar su integridad. | `Get-FileHash .\kali-linux-2026.3-virtualbox-amd64.7z -Algorithm SHA256` | [2 dic](notas/2026-12-02.md) |
