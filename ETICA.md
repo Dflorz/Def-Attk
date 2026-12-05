@@ -8,4 +8,6 @@ Este repositorio documenta un laboratorio personal de ciberseguridad. Al usar su
 4. **Sin autorización explícita no se ataca nada.** Cualquier prueba fuera de este laboratorio requiere autorización explícita y por escrito del propietario del sistema. Atacar sistemas sin permiso es ilegal (en Colombia, entre otras, la Ley 1273 de 2009 sobre delitos informáticos).
 5. **Responsabilidad.** El autor no se responsabiliza del mal uso que terceros hagan de este contenido. Quien lo use fuera de las condiciones anteriores asume toda la responsabilidad legal.
 
+Este aviso complementa la licencia MIT y no la modifica.
+
 Si encuentras algo en este repositorio que pueda causar daño fuera de un laboratorio, abre un issue para revisarlo.

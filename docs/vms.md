@@ -14,17 +14,29 @@ Registro de versiones y verificación de integridad de las imágenes usadas en e
 
 Para ver la versión: menú **Ayuda → Acerca de VirtualBox**, o `VBoxManage --version`.
 
-## Kali Linux 
+## Kali Linux (imagen de VM)
+
+Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO de instalación. El hash corresponde a ese `.7z`.
 
 | Campo | Valor |
 |---|---|
-| Nombre del archivo ISO | Proyecto |
-| Versión de Kali | 24.04.4 LTS |
-| Fecha de descarga | 26.12.2026 |
-| Fuente de descarga | https://www.kali.org/get-kali/#kali-virtual-machines) |
+| Nombre del archivo `.7z` | ____ (nombre exacto, p. ej. `kali-linux-2025.x-virtualbox-amd64.7z`) |
+| Versión de Kali | ____ (en la VM: `cat /etc/os-release`, campo `VERSION`) |
+| Fecha de descarga | 2026-12-02 * |
+| Fuente de descarga | https://www.kali.org/get-kali/#kali-virtual-machines |
 | SHA256 calculado por mí | 84863C4FA46B2F1B29B152348583C6FB20F68F91971617C0D684E0EB163AAB6D |
 | SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d|
-| ¿Coinciden? (sí/no) | Si |
+| ¿Coinciden? (sí/no) | Sí |
+
+\* Fecha tomada del plan (2 dic: descarga y verificación de Kali). Corrígela si fue otro día.
+
+Comando usado en Windows (PowerShell) para calcular el hash:
+
+```powershell
+Get-FileHash .\archivo.7z -Algorithm SHA256
+```
+
+PowerShell da el hash en mayúsculas y kali.org en minúsculas: es el mismo valor.
 
 
 ## Demás VMs del laboratorio
