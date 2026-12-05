@@ -22,16 +22,13 @@ Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO
 | SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d|
 | ¿Coinciden? (sí/no) | Sí |
 
-\* Fecha tomada del plan (2 dic: descarga y verificación de Kali). Corrígela si fue otro día.
+\* Fecha tomada del plan (2 dic: descarga y verificación de Kali). 
 
 Comando usado en Windows (PowerShell) para calcular el hash:
 
 ```powershell
 Get-FileHash .\archivo.7z -Algorithm SHA256
 ```
-
-PowerShell da el hash en mayúsculas y kali.org en minúsculas: es el mismo valor.
-
 
 ## Demás VMs del laboratorio
 
