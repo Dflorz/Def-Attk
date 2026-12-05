@@ -8,8 +8,6 @@
 | Versión de VirtualBox | 7.2.8 r173730 (Qt6.8.0 on windows) |
 | Extension Pack instalado (sí/no, versión) | No |
 
-Para ver la versión: menú **Ayuda → Acerca de VirtualBox**, o `VBoxManage --version`.
-
 ## Kali Linux (imagen de VM)
 
 Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO de instalación. El hash corresponde a ese `.7z`.
