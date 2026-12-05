@@ -13,3 +13,15 @@
 *.key
 *.pem
 id_rsa*
+id_ed25519*
+*.ppk
+**/credenciales*
+
+# Imágenes de VM
+*.7z
+*.sav
+
+# Python (etapa 2)
+__pycache__/
+*.pyc
+.venv/

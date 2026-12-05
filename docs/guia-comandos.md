@@ -38,6 +38,8 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 | `mkdir -p` | Crea carpetas, incluidas las intermedias. | `mkdir -p docs diagramas scripts notas` | [3 dic](notas/2026-12-03.md) |
 | `echo` | Escribe texto (en pantalla o, con redirección, en un archivo). | `echo "# Notas de sesión" > notas/README.md` | [3 dic](notas/2026-12-03.md) |
 | `cat` | Muestra el contenido de un archivo. | `cat prueba.txt` | [4 dic](notas/2026-12-04.md) |
+| `tail -n` | Muestra las últimas n líneas. | `tail -2 salida.txt` | [4 dic](notas/2026-12-04.md) |
+| `rm -r` | Borra una carpeta y su contenido (no hay papelera). | `rm -r /tmp/prueba-permisos` | [3 dic](notas/2026-12-03.md) |
 | `head -n` | Muestra las primeras n líneas. | `head -5` | [4 dic](notas/2026-12-04.md) |
 | `wc -l` | Cuenta líneas. | `wc -l auth.log` | [4 dic](notas/2026-12-04.md) |
 | `&&` | Ejecuta el segundo comando solo si el primero funcionó. | `mkdir -p ~/lab/practica && cd ~/lab/practica` | [4 dic](notas/2026-12-04.md) |
@@ -51,6 +53,9 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 | `chmod 750` | `rwxr-x---`: el usuario todo; grupo leer y ejecutar; otros, nada. | `chmod 750 notas` | [3 dic](notas/2026-12-03.md) |
 | `sudo adduser` | Crea un usuario nuevo con su carpeta y contraseña. | `sudo adduser practica` | [3 dic](notas/2026-12-03.md) |
 | `sudo -u` | Ejecuta un comando como otro usuario (sirve para probar permisos). | `sudo -u practica ls /home/kali/Def-Attk/notas` | [3 dic](notas/2026-12-03.md) |
+| `id` | Muestra el UID, el GID y los grupos de un usuario. | `id practica` | [3 dic](notas/2026-12-03.md) |
+| `sudo deluser --remove-home` | Borra un usuario y su carpeta personal. | `sudo deluser --remove-home practica` | [3 dic](notas/2026-12-03.md) |
+| `chown -R` | Cambia el dueño y el grupo de una carpeta y todo su contenido. | `sudo chown -R kali:kali /tmp/prueba-permisos` | [3 dic](notas/2026-12-03.md) |
 | `touch` | Crea un archivo vacío. | `sudo -u practica touch /home/kali/Def-Attk/notas/prueba.txt` | [3 dic](notas/2026-12-03.md) |
 
 Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario, grupo y otros (`7` = `rwx`, `5` = `r-x`, `6` = `rw-`, `0` = `---`).
@@ -59,7 +64,8 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 
 | Operador | Para qué sirve | Ejemplo | Nota |
 |---|---|---|---|
-| `>` | Crea o **reemplaza** un archivo con la salida. | `echo "hola" > prueba.txt` | [3 dic](notas/2026-12-03.md) |
+| `>` | Crea o **reemplaza** un archivo con la salida. | `echo "# Scripts del laboratorio" > scripts/README.md` | [3 dic](notas/2026-12-03.md) |
+| `: > archivo` | Vacía un archivo (o lo crea vacío). | `: > auth.log` | [4 dic](notas/2026-12-04.md) |
 | `>>` | **Agrega** la salida al final del archivo. | `echo "mundo" >> prueba.txt` | [4 dic](notas/2026-12-04.md) |
 | `2>` | Manda solo los errores a un archivo. | `ls /root 2> errores.txt` | [4 dic](notas/2026-12-04.md) |
 | `> archivo 2>&1` | Manda la salida normal y los errores al mismo archivo. | `ls /etc > salida.txt 2>&1` | [4 dic](notas/2026-12-04.md) |
@@ -75,7 +81,8 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 
 | Comando | Para qué sirve | Ejemplo | Nota |
 |---|---|---|---|
-| `ps aux` | Lista todos los procesos del sistema. | `ps aux \| grep bash` | [4 dic](notas/2026-12-04.md) |
+| `ps aux` | Lista todos los procesos del sistema. Con `\| grep` también sale la línea del propio grep. | `ps aux \| grep bash` | [4 dic](notas/2026-12-04.md) |
+| `pgrep -a` | Busca procesos por nombre y muestra su comando, sin el ruido de `grep`. | `pgrep -a bash` | [4 dic](notas/2026-12-04.md) |
 
 ## 7. grep: buscar
 
@@ -122,3 +129,40 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 | `$RANDOM` | Número aleatorio; con `%` se limita el rango. | `$((RANDOM % 3 + 10))` | [4 dic](notas/2026-12-04.md) |
 | `printf` | Da formato a un texto o número. | `printf %02d $i` | [4 dic](notas/2026-12-04.md) |
 
+## 12. Combinaciones usadas
+
+### Top 5 de IP con intentos fallidos ([4 dic](notas/2026-12-04.md))
+
+```bash
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
+```
+
+| Paso | Qué hace | Ejemplo de lo que sale |
+|---|---|---|
+| `grep "Failed" auth.log` | Deja solo las líneas de intentos fallidos. | `Dec  4 10:00:07 ubuntu sshd[1007]: Failed password for root from 10.10.10.11 port 40007 ssh2` |
+| `awk '{print $11}'` | Toma la columna 11 de cada línea, que es la IP. | `10.10.10.11` |
+| `sort` | Ordena las IP para que las repetidas queden juntas. | `10.10.10.10` … `10.10.10.12` |
+| `uniq -c` | Junta las repetidas y antepone cuántas veces aparece cada una. | `13 10.10.10.11` |
+| `sort -rn` | Ordena por ese número, de mayor a menor. | la IP con más fallos primero |
+| `head -5` | Se queda con las 5 primeras. | el top 5 |
+
+> La columna 11 solo es la IP en este formato de log. En una línea `Failed password for invalid user admin from ...` la IP pasa a la columna 13.
+
+### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
+
+```bash
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt
+sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt
+cat reporte-anonimo.txt
+```
+
+### Generar un `auth.log` de práctica ([4 dic](notas/2026-12-04.md))
+
+```bash
+mkdir -p ~/lab/practica && cd ~/lab/practica
+: > auth.log
+for i in $(seq 1 30); do
+  ip="10.10.10.$((RANDOM % 3 + 10))"
+  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
+done
+```
