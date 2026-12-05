@@ -1,9 +1,5 @@
 # Máquinas virtuales e ISOs del laboratorio
 
-Registro de versiones y verificación de integridad de las imágenes usadas en el laboratorio. Los campos `____` están vacíos a propósito: se llenan con los datos reales de cada descarga.
-
-> Nunca copies aquí un hash sin haberlo calculado tú. El objetivo es comprobar que la ISO descargada es idéntica a la publicada oficialmente.
-
 ## Entorno
 
 | Campo | Valor |
