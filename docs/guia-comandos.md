@@ -17,6 +17,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 11. [Scripting en Bash](#11-scripting-en-bash)
 12. [Combinaciones usadas](#12-combinaciones-usadas)
 13. [PowerShell (anfitrión Windows)](#13-powershell-anfitrión-windows)
+14. [Redes](#14-redes)
 
 ---
 
@@ -176,3 +177,20 @@ done
 | `-ErrorAction SilentlyContinue` | Oculta los errores (p. ej. carpetas sin permiso) y sigue (como `2>/dev/null`). | `... -ErrorAction SilentlyContinue` | [2 dic](notas/2026-12-02.md) |
 | `\| Select-Object` | Se queda solo con las columnas indicadas (como `awk '{print ...}'`). | `... \| Select-Object FullName, Length` | [2 dic](notas/2026-12-02.md) |
 | `Get-FileHash -Algorithm SHA256` | Calcula el hash de un archivo para verificar su integridad. | `Get-FileHash .\kali-linux-2026.3-virtualbox-amd64.7z -Algorithm SHA256` | [2 dic](notas/2026-12-02.md) |
+
+## 14. Redes
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `ip a` | Muestra las interfaces de red, su MAC y sus direcciones IP. | `ip a` | [5 dic](notas/2026-12-05.md) |
+| `ip route` | Muestra la tabla de rutas y el gateway por defecto. | `ip route` | [5 dic](notas/2026-12-05.md) |
+| `cat /etc/resolv.conf` | Muestra los servidores DNS que usa el equipo. | `cat /etc/resolv.conf` | [5 dic](notas/2026-12-05.md) |
+| `ping -c N` | Comprueba la conectividad con un equipo enviando N paquetes ICMP. | `ping -c 4 kali.org` | [5 dic](notas/2026-12-05.md) |
+| `ss -tuln` | Lista los puertos TCP y UDP que están escuchando, en números. | `ss -tuln` | [5 dic](notas/2026-12-05.md) |
+| `ss -tn` | Lista las conexiones TCP activas. | `ss -tn` | [5 dic](notas/2026-12-05.md) |
+| `nslookup` | Pregunta a un servidor DNS la IP de un nombre. | `nslookup kali.org` | [5 dic](notas/2026-12-05.md) |
+| `dig` | Consulta DNS con la respuesta completa (cabecera, secciones, tiempo). | `dig kali.org` | [5 dic](notas/2026-12-05.md) |
+| `dig +short` | Consulta DNS mostrando solo la respuesta. | `dig +short kali.org` | [5 dic](notas/2026-12-05.md) |
+| `dig TIPO` | Consulta un tipo de registro concreto (A, AAAA, MX, CNAME…). | `dig MX kali.org` | [5 dic](notas/2026-12-05.md) |
+| `traceroute` | Muestra los saltos (routers) hasta un destino. | `traceroute kali.org` | [5 dic](notas/2026-12-05.md) |
+| `sudo apt install` | Instala un paquete. | `sudo apt install traceroute` | [5 dic](notas/2026-12-05.md) |
