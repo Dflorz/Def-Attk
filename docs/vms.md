@@ -43,8 +43,8 @@ Get-FileHash .\archivo.7z -Algorithm SHA256
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
 | Firewall | ____ | ____ | ____ | ____ |
-| Kali | 2 GB * | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
+| Kali (VM `proyecto`) | 4 GB (por ahora) | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
 | Ubuntu Server | ____ | ____ | ____ | ____ |
 | Máquina vulnerable | ____ | ____ | ____ | ____ |
 
-\* Valores de la nota del 2 dic. El README recomienda 4–8 GB para Kali: pendiente decidir el valor definitivo.
+\* Valor de la nota del 2 dic, por confirmar.
