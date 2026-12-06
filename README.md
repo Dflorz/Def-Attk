@@ -26,6 +26,7 @@ Laboratorio personal de ciberseguridad para practicar el ciclo completo **ataque
 ## Contenido
 
 - [Acerca del proyecto](#acerca-del-proyecto)
+- [Objetivo](#objetivo)
 - [Progreso](#progreso)
 - [Notas de sesión](#notas-de-sesión)
 - [Arquitectura prevista](#arquitectura-prevista)
@@ -36,7 +37,7 @@ Laboratorio personal de ciberseguridad para practicar el ciclo completo **ataque
 
 ## Acerca del proyecto
 
-Este es un proyecto de vacaciones desarrollado por un estudiante de ingeniería en ciberseguridad de la Escuela Colombiana de Ingeniería, en el que construimos una red segmentada compuesta por una máquina virtual que es atacada y una máquina virtual que ataca. Durante el proyecto detectaremos en los logs lo que pasó y finalmente se mitigará el ataque.
+Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ciberseguridad de la Escuela Colombiana de Ingeniería. Construyo una red segmentada con cuatro máquinas virtuales (un firewall, un equipo atacante con Kali, un servidor Ubuntu a defender y una máquina vulnerable aislada), ataco de forma controlada mis propias VMs, detecto en los logs lo que pasó y mitigo el ataque.
 
 ## Objetivo
 
@@ -197,6 +198,10 @@ Este laboratorio es la base de un proyecto más grande con estas líneas:
 - **Balance ofensivo / defensivo:** cada técnica de ataque practicada tiene su contraparte de detección y mitigación.
 - **Contexto real:** trasladar el diseño a un escenario realista de una universidad, un hospital o una entidad gubernamental (segmentación por áreas, activos críticos, requisitos de disponibilidad y privacidad).
 - **Cloud networking:** reforzar redes y servicios en la nube montando una infraestructura digital (VPC/VNet, subredes, grupos de seguridad, VPN, monitorización centralizada).
+
+## Configuración de Claude Code
+
+El archivo [`.claude/settings.json`](.claude/settings.json) activa el plugin [ponytail](https://github.com/DietrichGebert/ponytail), que uso con Claude Code para que proponga soluciones de código simples. Es código de terceros: si clonas el repositorio y no quieres usarlo, desactívalo con `/plugin` o borra ese archivo. No es necesario para el laboratorio.
 
 ## Autor
 
