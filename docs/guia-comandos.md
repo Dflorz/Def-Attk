@@ -188,6 +188,7 @@ done
 | `ping -c N` | Comprueba la conectividad con un equipo enviando N paquetes ICMP. | `ping -c 4 kali.org` | [5 dic](notas/2026-12-05.md) |
 | `ss -tuln` | Lista los puertos TCP y UDP que están escuchando, en números. | `ss -tuln` | [5 dic](notas/2026-12-05.md) |
 | `ss -tn` | Lista las conexiones TCP activas. | `ss -tn` | [5 dic](notas/2026-12-05.md) |
+| `sudo ss -tulnp` | Como `ss -tuln`, pero muestra qué proceso abre cada puerto (`-p` necesita `sudo`). | `sudo ss -tulnp` | [5 dic](notas/2026-12-05.md) |
 | `nslookup` | Pregunta a un servidor DNS la IP de un nombre. | `nslookup kali.org` | [5 dic](notas/2026-12-05.md) |
 | `dig` | Consulta DNS con la respuesta completa (cabecera, secciones, tiempo). | `dig kali.org` | [5 dic](notas/2026-12-05.md) |
 | `dig +short` | Consulta DNS mostrando solo la respuesta. | `dig +short kali.org` | [5 dic](notas/2026-12-05.md) |

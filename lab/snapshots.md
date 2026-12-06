@@ -2,4 +2,4 @@
 
 | Fecha | VM | Nombre del snapshot | Motivo |
 |---|---|---|---|
-| 2026-12-02 | Kali | `limpia-recien-importada` | Estado limpio tras importar la imagen de VM ([nota](../docs/notas/2026-12-02.md#4-snapshot)) |
+| 2026-12-02 | Kali (`proyecto`) | `limpia-recien-importada` | Estado limpio tras importar la imagen de VM ([nota](../docs/notas/2026-12-02.md#4-snapshot)) |
