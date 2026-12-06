@@ -1,11 +1,38 @@
-# Def-Attk · Laboratorio de ataque y defensa en máquinas virtuales
+<h1 align="center">Def-Attk</h1>
+
+<p align="center"><strong>Laboratorio de ataque y defensa en máquinas virtuales</strong><br>
+ataque → detección → mitigación</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kali_Linux-2026.3-268BEE?style=flat-square&logo=kalilinux&logoColor=white" alt="Kali Linux 2026.3">
+  <img src="https://img.shields.io/badge/VirtualBox-7.2-183A61?style=flat-square&logo=virtualbox&logoColor=white" alt="VirtualBox 7.2">
+  <img src="https://img.shields.io/badge/Firewall-pfSense%20%7C%20OPNsense-212121?style=flat-square&logo=pfsense&logoColor=white" alt="pfSense u OPNsense">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/Licencia-MIT-green?style=flat-square" alt="Licencia MIT">
+  <img src="https://img.shields.io/badge/Estado-Etapa_1_en_curso-orange?style=flat-square" alt="Estado: etapa 1 en curso">
+</p>
+
+<p align="center">
+  <img src="docs/diagramas/arquitectura-laboratorio.png" width="860" alt="Diagrama de la arquitectura del laboratorio">
+</p>
 
 Laboratorio personal de ciberseguridad para practicar el ciclo completo **ataque → detección → mitigación** en una red segmentada montada sobre VirtualBox. Es la base práctica de un proyecto de dos semestres que empieza en enero de 2027.
 
-> ⚠️ **Aviso legal y ético**
-> Todo lo que hay en este repositorio se ejecuta **solo en máquinas virtuales propias**, dentro de redes internas aisladas de VirtualBox. Nunca se usa contra redes, equipos o servicios de terceros. Las herramientas ofensivas (Nmap, Hydra, etc.) se emplean únicamente contra las VMs del propio laboratorio y con fines educativos. Usar estas técnicas contra sistemas ajenos sin autorización es ilegal.
+> [!WARNING]
+> **Aviso legal y ético.** Todo lo que hay en este repositorio se ejecuta **solo en máquinas virtuales propias**, dentro de redes internas aisladas de VirtualBox. Nunca se usa contra redes, equipos o servicios de terceros. Las herramientas ofensivas (Nmap, Hydra, etc.) se emplean únicamente contra las VMs del propio laboratorio y con fines educativos. Usar estas técnicas contra sistemas ajenos sin autorización es ilegal.
 
 ---
+
+## Contenido
+
+- [Acerca del proyecto](#acerca-del-proyecto)
+- [Progreso](#progreso)
+- [Notas de sesión](#notas-de-sesión)
+- [Arquitectura prevista](#arquitectura-prevista)
+- [Requisitos](#requisitos)
+- [Plan de trabajo](#plan-de-trabajo)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Proyecto de dos semestres](#proyecto-de-dos-semestres-desde-enero-de-2027)
 
 ## Acerca del proyecto
 
@@ -19,26 +46,28 @@ Este es un proyecto de vacaciones desarrollado por un estudiante de ingeniería 
 4. Mitigarlos (fail2ban, llaves SSH, reglas de firewall) y verificar que la mitigación funciona.
 5. Documentarlo todo: diagrama, comandos, scripts e informe final.
 
+## Progreso
+
+| Etapa | Fechas | Avance |
+|---|---|---|
+| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▱▱▱▱▱▱▱` 27 % (4 de 15 sesiones) |
+| 2 · Python | 21 dic 2026 a 2 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
+| 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
+
+## Notas de sesión
+
+| Fecha | Tema | Nota |
+|---|---|---|
+| 2 dic | Preparación del laboratorio: VirtualBox, imagen de Kali, hash | [2026-12-02](docs/notas/2026-12-02.md) |
+| 3 dic | Linux básico: navegación, archivos y permisos | [2026-12-03](docs/notas/2026-12-03.md) |
+| 4 dic | Bash: redirecciones, pipes, grep, awk y sed | [2026-12-04](docs/notas/2026-12-04.md) |
+| 5 dic | Redes I: OSI, TCP/IP, IP, puertos y DNS | [2026-12-05](docs/notas/2026-12-05.md) |
+
+Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
+
 ## Arquitectura prevista
 
-```
-                    Internet (solo para actualizar, vía NAT)
-                                   │
-                         ┌─────────┴─────────┐
-                         │  Firewall          │
-                         │  pfSense/OPNsense  │
-                         └──┬──────┬──────┬───┘
-                            │      │      │
-             ┌──────────────┘      │      └───────────────┐
-             │                     │                      │
-   ┌─────────┴────────┐  ┌─────────┴────────┐  ┌──────────┴─────────┐
-   │ Red ATACANTE     │  │ Red SERVIDORES   │  │ Red VULNERABLE     │
-   │ 10.10.10.0/24    │  │ 10.10.20.0/24    │  │ 10.10.30.0/24      │
-   │                  │  │                  │  │ (aislada)          │
-   │ Kali Linux       │  │ Ubuntu Server    │  │ Metasploitable 2   │
-   │                  │  │ SSH + web        │  │ o DVWA             │
-   └──────────────────┘  └──────────────────┘  └────────────────────┘
-```
+El diagrama completo está arriba; su fuente editable es [`docs/diagramas/arquitectura-laboratorio.drawio`](docs/diagramas/).
 
 | Máquina | Rol | Red (supuesto) | Servicios |
 |---|---|---|---|
@@ -137,7 +166,7 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 │   ├── guia-comandos.md    # guía de comandos Linux, Bash y redes
 │   ├── direccionamiento.md # plan de subredes e IPs
 │   ├── vms.md              # VMs, recursos, versiones y hashes de las ISOs
-│   └── notas/              # apuntes por día (2026-12-03.md, ...)
+│   └── notas/              # apuntes por día (AAAA-MM-DD.md) y evidencias/
 ├── etapa1-redes-linux/
 │   └── entregable.md
 ├── scripts/
@@ -168,13 +197,6 @@ Este laboratorio es la base de un proyecto más grande con estas líneas:
 - **Balance ofensivo / defensivo:** cada técnica de ataque practicada tiene su contraparte de detección y mitigación.
 - **Contexto real:** trasladar el diseño a un escenario realista de una universidad, un hospital o una entidad gubernamental (segmentación por áreas, activos críticos, requisitos de disponibilidad y privacidad).
 - **Cloud networking:** reforzar redes y servicios en la nube montando una infraestructura digital (VPC/VNet, subredes, grupos de seguridad, VPN, monitorización centralizada).
-
-## Estado
-
-- [ ] Etapa 1 · Redes y Linux
-- [ ] Etapa 2 · Python
-- [ ] Etapa 3 · Laboratorio
-- [ ] Informe final
 
 ## Autor
 
