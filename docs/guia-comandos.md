@@ -70,7 +70,7 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 | `: > archivo` | Vacía un archivo (o lo crea vacío). | `: > auth.log` | [4 dic](notas/2026-12-04.md) |
 | `>>` | **Agrega** la salida al final del archivo. | `echo "mundo" >> prueba.txt` | [4 dic](notas/2026-12-04.md) |
 | `2>` | Manda solo los errores a un archivo. | `ls /root 2> errores.txt` | [4 dic](notas/2026-12-04.md) |
-| `> archivo 2>&1` | Manda la salida normal y los errores al mismo archivo. | `ls /etc > salida.txt 2>&1` | [4 dic](notas/2026-12-04.md) |
+| `> archivo 2>&1` | Manda la salida normal y los errores al mismo archivo. | `ls /etc /noexiste > salida.txt 2>&1` | [4 dic](notas/2026-12-04.md) |
 
 ## 5. Pipes
 
@@ -162,12 +162,16 @@ cat reporte-anonimo.txt
 
 ```bash
 mkdir -p ~/lab/practica && cd ~/lab/practica
-: > auth.log
+: > auth.log    # vacía el archivo para que el bucle empiece de cero
 for i in $(seq 1 30); do
   ip="10.10.10.$((RANDOM % 3 + 10))"
   echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
 done
+echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log
+wc -l auth.log
 ```
+
+> Genera 30 intentos fallidos y 1 acceso `Accepted` (31 líneas). La línea `Accepted` es la que usan `grep -n "Accepted"` y `awk '/Accepted/ …'`.
 
 ## 13. PowerShell (anfitrión Windows)
 
