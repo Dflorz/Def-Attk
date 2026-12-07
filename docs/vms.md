@@ -12,14 +12,22 @@
 
 Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO de instalación. El hash corresponde a ese `.7z`.
 
+### Resumen de la verificación
+
+| Archivo | SHA256 calculado | SHA256 oficial | Resultado | Firma GPG de `SHA256SUMS` | Evidencia |
+|---|---|---|---|---|---|
+| `kali-linux-2026.3-virtualbox-amd64.7z` | `84863c4f…163aab6d` | `84863c4f…163aab6d` | Coinciden (2 dic) | OK: `Good signature`, verificada el 7 dic | Captura de `Get-FileHash`: **pendiente**. Salida de `gpg --verify`: **pendiente** ([qué subir](notas/evidencias/README.md#verificación-de-la-imagen-de-kali)) |
+
+Los hashes completos están en las tablas de abajo y en la [nota del 2 dic](notas/2026-12-02.md#2-verificación-de-integridad-sha256).
+
 | Campo | Valor |
 |---|---|
-| Nombre del archivo `.7z` | kali-linux-2026.3-virtualbox-amd64.7z|
+| Nombre del archivo `.7z` | kali-linux-2026.3-virtualbox-amd64.7z |
 | Versión de Kali | 2026.3 |
 | Fecha de descarga | 2026-12-02 * |
 | Fuente de descarga | https://www.kali.org/get-kali/#kali-virtual-machines |
 | SHA256 calculado por mí | 84863C4FA46B2F1B29B152348583C6FB20F68F91971617C0D684E0EB163AAB6D |
-| SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d|
+| SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d |
 | ¿Coinciden? (sí/no) | Sí |
 
 \* Fecha tomada del plan (2 dic: descarga y verificación de Kali). 
@@ -38,10 +46,10 @@ Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Sign
 
 | Campo | Valor |
 |---|---|
-| Huella de la llave comprobada |827C 8569 F251 8CC6 77FE  CA1A ED65 462E C8D5 E4C5 |
+| Huella de la llave comprobada | 827C 8569 F251 8CC6 77FE  CA1A ED65 462E C8D5 E4C5 |
 | Resultado de `gpg --verify` | Good signature from "Kali Linux Archive Automatic Signing Key (2025) <devel@kali.org>" [unknown] |
-| ¿El hash del `.7z` aparece en `SHA256SUMS`? (sí/no) | Si |
-| Fecha de la verificación | 7/12/2026 |
+| ¿El hash del `.7z` aparece en `SHA256SUMS`? (sí/no) | Sí |
+| Fecha de la verificación | 2026-12-07 |
 
 ## Demás VMs del laboratorio
 

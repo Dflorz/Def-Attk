@@ -59,7 +59,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 | Fecha | Tema | Nota |
 |---|---|---|
-| 2 dic | Preparación del laboratorio: VirtualBox, imagen de Kali, hash | [2026-12-02](docs/notas/2026-12-02.md) |
+| 2 dic | Preparación del laboratorio: VirtualBox, imagen de Kali, hash SHA256 y firma GPG | [2026-12-02](docs/notas/2026-12-02.md) |
 | 3 dic | Linux básico: navegación, archivos y permisos | [2026-12-03](docs/notas/2026-12-03.md) |
 | 4 dic | Bash: redirecciones, pipes, grep, awk y sed | [2026-12-04](docs/notas/2026-12-04.md) |
 | 5 dic | Redes I: OSI, TCP/IP, IP, puertos y DNS | [2026-12-05](docs/notas/2026-12-05.md) |
