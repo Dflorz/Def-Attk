@@ -49,17 +49,17 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
-| pfSense u OPNsense | Firewall | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 | Ubuntu Server LTS | Servidor a defender | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
-| Metasploitable 2 o DVWA | Máquina vulnerable | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 
 ## Recursos asignados
 
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
-| Firewall | ____ | ____ | ____ | ____ |
-| Kali (VM `RedTeam`) | 4 GB | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
-| Ubuntu Server | ____ | ____ | ____ | ____ |
-| Máquina vulnerable | ____ | ____ | ____ | ____ |
+| Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ |
+| Kali (`atacante-kali`) | 4 GB | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
+| Ubuntu Server (`srv-ubuntu`) | ____ | ____ | ____ | ____ |
+| Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ |
 
 
