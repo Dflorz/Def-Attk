@@ -199,10 +199,6 @@ Este laboratorio es la base de un proyecto más grande con estas líneas:
 - **Contexto real:** trasladar el diseño a un escenario realista de una universidad, un hospital o una entidad gubernamental (segmentación por áreas, activos críticos, requisitos de disponibilidad y privacidad).
 - **Cloud networking:** reforzar redes y servicios en la nube montando una infraestructura digital (VPC/VNet, subredes, grupos de seguridad, VPN, monitorización centralizada).
 
-## Configuración de Claude Code
-
-El archivo [`.claude/settings.json`](.claude/settings.json) activa el plugin [ponytail](https://github.com/DietrichGebert/ponytail), que uso con Claude Code para que proponga soluciones de código simples. Es código de terceros: si clonas el repositorio y no quieres usarlo, desactívalo con `/plugin` o borra ese archivo. No es necesario para el laboratorio.
-
 ## Autor
 
 Diego David · Estudiante de ingeniería en ciberseguridad, Escuela Colombiana de Ingeniería. Proyecto personal de aprendizaje.
