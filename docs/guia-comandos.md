@@ -150,38 +150,6 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 
 > La columna 11 solo es la IP en este formato de log. En una línea `Failed password for invalid user admin from ...` la IP pasa a la columna 13.
 
-### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
-
-```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt
-sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt
-cat reporte-anonimo.txt
-```
-
-### Generar un `auth.log` de práctica ([4 dic](notas/2026-12-04.md))
-
-```bash
-mkdir -p ~/lab/practica && cd ~/lab/practica
-: > auth.log    # vacía el archivo para que el bucle empiece de cero
-for i in $(seq 1 30); do
-  ip="10.10.10.$((RANDOM % 3 + 10))"
-  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
-done
-echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log
-wc -l auth.log
-```
-
-> Genera 30 intentos fallidos y 1 acceso `Accepted` (31 líneas). La línea `Accepted` es la que usan `grep -n "Accepted"` y `awk '/Accepted/ …'`.
-
-## 13. PowerShell (anfitrión Windows)
-
-| Comando | Para qué sirve | Ejemplo | Nota |
-|---|---|---|---|
-| `Get-ChildItem -Recurse -Filter` | Busca archivos y carpetas por nombre, entrando en subcarpetas (como `find`). | `Get-ChildItem -Path $HOME -Recurse -Filter "kali*"` | [2 dic](notas/2026-12-02.md) |
-| `-ErrorAction SilentlyContinue` | Oculta los errores (p. ej. carpetas sin permiso) y sigue (como `2>/dev/null`). | `... -ErrorAction SilentlyContinue` | [2 dic](notas/2026-12-02.md) |
-| `\| Select-Object` | Se queda solo con las columnas indicadas (como `awk '{print ...}'`). | `... \| Select-Object FullName, Length` | [2 dic](notas/2026-12-02.md) |
-| `Get-FileHash -Algorithm SHA256` | Calcula el hash de un archivo para verificar su integridad. | `Get-FileHash .\kali-linux-2026.3-virtualbox-amd64.7z -Algorithm SHA256` | [2 dic](notas/2026-12-02.md) |
-
 ## 14. Redes
 
 | Comando | Para qué sirve | Ejemplo | Nota |
