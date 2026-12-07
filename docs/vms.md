@@ -30,13 +30,49 @@ Comando usado en Windows (PowerShell) para calcular el hash:
 Get-FileHash .\archivo.7z -Algorithm SHA256
 ```
 
+### Verificación de la firma GPG
+
+El hash de arriba prueba que el `.7z` no está dañado, pero no que sea auténtico: si alguien manipulara la página de descarga, cambiaría el archivo y el hash a la vez. Para comprobar la autenticidad se verifica que el archivo de hashes (`SHA256SUMS`) esté firmado con la llave oficial de Kali, siguiendo la guía [Download Kali Linux Images Securely](https://www.kali.org/docs/introduction/download-images-securely).
+
+En Kali:
+
+```bash
+# 1. Importar la llave oficial de Kali
+wget -q -O - https://archive.kali.org/archive-key.asc | gpg --import
+
+# 2. Comprobar la huella: debe ser 827C 8569 F251 8CC6 77FE  CA1A ED65 462E C8D5 E4C5
+gpg --fingerprint 827C8569F2518CC677FECA1AED65462EC8D5E4C5
+
+# 3. Descargar el archivo de hashes y su firma de la carpeta de la versión 2026.3
+wget -q https://cdimage.kali.org/kali-2026.3/SHA256SUMS{.gpg,}
+
+# 4. Verificar la firma
+gpg --verify SHA256SUMS.gpg SHA256SUMS
+
+# 5. Comprobar que el hash del .7z está en el archivo firmado
+grep -i 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d SHA256SUMS
+```
+
+Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Signing Key (2025) ..."`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal: solo indica que no has firmado tú esa llave. Lo importante es que la huella del paso 2 coincida.
+
+| Campo | Valor |
+|---|---|
+| Huella de la llave comprobada | ____ |
+| Resultado de `gpg --verify` | ____ (pegar la línea `Good signature`) |
+| ¿El hash del `.7z` aparece en `SHA256SUMS`? (sí/no) | ____ |
+| Fecha de la verificación | ____ |
+
+> Si el `.7z` no aparece en el `SHA256SUMS` de `kali-2026.3/`, busca el `SHA256SUMS` de la carpeta desde la que se descargó la imagen de VM y repite los pasos 3 a 5 con él.
+
 ## Demás VMs del laboratorio
 
-| VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? |
-|---|---|---|---|---|---|---|---|
-| pfSense u OPNsense | Firewall | ____ | ____ | ____ | ____ | ____ | ____ |
-| Ubuntu Server LTS | Servidor a defender | ____ | ____ | ____ | ____ | ____ | ____ |
-| Metasploitable 2 o DVWA | Máquina vulnerable | ____ | ____ | ____ | ____ | ____ | ____ |
+Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Kali (Ubuntu publica `SHA256SUMS` y `SHA256SUMS.gpg`). Anota el resultado en la última columna.
+
+| VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
+|---|---|---|---|---|---|---|---|---|
+| pfSense u OPNsense | Firewall | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| Ubuntu Server LTS | Servidor a defender | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| Metasploitable 2 o DVWA | Máquina vulnerable | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 
 ## Recursos asignados
 
