@@ -148,9 +148,7 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 | `sort -rn` | Ordena por ese número, de mayor a menor. | la IP con más fallos primero |
 | `head -5` | Se queda con las 5 primeras. | el top 5 |
 
-> La columna 11 solo es la IP en este formato de log. En una línea `Failed password for invalid user admin from ...` la IP pasa a la columna 13.
-
-## 14. Redes
+## 13. Redes
 
 | Comando | Para qué sirve | Ejemplo | Nota |
 |---|---|---|---|
