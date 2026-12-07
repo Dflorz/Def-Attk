@@ -120,7 +120,7 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 | 11 dic | VLAN, NAT, firewall y diseño del lab v1 |
 | 12 dic | Nmap I (solo contra mis VMs) |
 | 14 dic | SSH y servidor web |
-| 15 dic | Seguridad básica de Linux: ufw, llaves SSH |
+| 15 dic | Seguridad básica de Linux: ufw, llaves SSH, cambiar la contraseña por defecto de Kali (`passwd`) |
 | 16 dic | Logs: auth.log, journalctl |
 | 17 dic | Diagrama de red v1 (draw.io) |
 | 18 dic | Guía de comandos en limpio |
@@ -167,7 +167,8 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 │   ├── guia-comandos.md    # guía de comandos Linux, Bash y redes
 │   ├── direccionamiento.md # plan de subredes e IPs
 │   ├── vms.md              # VMs, recursos, versiones y hashes de las ISOs
-│   └── notas/              # apuntes por día (AAAA-MM-DD.md) y evidencias/
+│   └── notas/              # apuntes por día (AAAA-MM-DD.md)
+│       └── evidencias/     # capturas y salidas que respaldan las notas
 ├── etapa1-redes-linux/
 │   └── entregable.md
 ├── scripts/
