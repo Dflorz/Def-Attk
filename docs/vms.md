@@ -58,7 +58,7 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
 | Firewall | ____ | ____ | ____ | ____ |
-| Kali (VM `MaquinaVulnerable`) | 4 GB | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
+| Kali (VM `RedTeam`) | 4 GB | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
 | Ubuntu Server | ____ | ____ | ____ | ____ |
 | Máquina vulnerable | ____ | ____ | ____ | ____ |
 
