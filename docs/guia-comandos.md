@@ -18,6 +18,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 12. [Combinaciones usadas](#12-combinaciones-usadas)
 13. [PowerShell (anfitrión Windows)](#13-powershell-anfitrión-windows)
 14. [Redes](#14-redes)
+15. [Verificar descargas (GPG)](#15-verificar-descargas-gpg)
 
 ---
 
@@ -165,3 +166,13 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 | `dig TIPO` | Consulta un tipo de registro concreto (A, AAAA, MX, CNAME…). | `dig MX kali.org` | [5 dic](notas/2026-12-05.md) |
 | `traceroute` | Muestra los saltos (routers) hasta un destino. | `traceroute kali.org` | [5 dic](notas/2026-12-05.md) |
 | `sudo apt install` | Instala un paquete. | `sudo apt install traceroute` | [5 dic](notas/2026-12-05.md) |
+
+## 15. Verificar descargas (GPG)
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `wget -q -O - URL \| gpg --import` | Descarga una llave pública y la importa al llavero de GPG sin guardarla en disco. | `wget -q -O - https://archive.kali.org/archive-key.asc \| gpg --import` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
+| `gpg --fingerprint` | Muestra la huella de una llave para compararla con la oficial. | `gpg --fingerprint 827C8569F2518CC677FECA1AED65462EC8D5E4C5` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
+| `wget -q URL{a,b}` | Descarga varios archivos a la vez usando llaves `{}` de Bash. | `wget -q https://cdimage.kali.org/kali-2026.3/SHA256SUMS{.gpg,}` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
+| `gpg --verify FIRMA ARCHIVO` | Comprueba que un archivo está firmado por la llave importada (`Good signature`). | `gpg --verify SHA256SUMS.gpg SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
+| `grep -i HASH SHA256SUMS` | Comprueba que el hash calculado aparece en el archivo de hashes firmado. | `grep -i 84863c4f... SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
