@@ -16,7 +16,7 @@ Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO
 
 | Archivo | SHA256 calculado | SHA256 oficial | Resultado | Firma GPG de `SHA256SUMS` | Evidencia |
 |---|---|---|---|---|---|
-| `kali-linux-2026.3-virtualbox-amd64.7z` | `84863c4f…163aab6d` | `84863c4f…163aab6d` | Coinciden (2 dic) | OK: `Good signature`, verificada el 7 dic | Captura de `Get-FileHash`: **pendiente**. Salida de `gpg --verify`: **pendiente** ([qué subir](notas/evidencias/README.md#verificación-de-la-imagen-de-kali)) |
+| `kali-linux-2026.3-virtualbox-amd64.7z` | `84863c4f…163aab6d` | `84863c4f…163aab6d` | Coinciden (2026-12-02) | OK: `Good signature`, verificada el 2026-12-07 | Captura de `Get-FileHash`: **pendiente**. Salida de `gpg --verify`: **pendiente** ([qué subir](notas/evidencias/README.md#verificación-de-la-imagen-de-kali)) |
 
 Los hashes completos están en las tablas de abajo y en la [nota del 2 dic](notas/2026-12-02.md#2-verificación-de-integridad-sha256).
 
@@ -30,7 +30,7 @@ Los hashes completos están en las tablas de abajo y en la [nota del 2 dic](nota
 | SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d |
 | ¿Coinciden? (sí/no) | Sí |
 
-\* Fecha tomada del plan (2 dic: descarga y verificación de Kali). 
+\* Sin confirmar: fecha tomada del plan (2026-12-02: descarga y verificación de Kali). Comprobarla en PowerShell con `(Get-Item .\kali-linux-2026.3-virtualbox-amd64.7z).CreationTime` y quitar el asterisco.
 
 Comando usado en Windows (PowerShell) para calcular el hash:
 
@@ -42,7 +42,7 @@ Get-FileHash .\archivo.7z -Algorithm SHA256
 
 El hash de arriba prueba que el `.7z` no está dañado, pero no que sea auténtico: si alguien manipulara la página de descarga, cambiaría el archivo y el hash a la vez. Para comprobar la autenticidad se verifica que el archivo de hashes (`SHA256SUMS`) esté firmado con la llave oficial de Kali, siguiendo la guía [Download Kali Linux Images Securely](https://www.kali.org/docs/introduction/download-images-securely).
 
-Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Signing Key (2025) ..."`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal: solo indica que no has firmado tú esa llave. Lo importante es que la huella del paso 2 coincida.
+Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Signing Key (2025) ..."`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal: solo indica que no has firmado tú esa llave. Lo importante es que la huella que muestra `gpg --fingerprint` coincida con la oficial (pasos completos en la [nota del 2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic)).
 
 | Campo | Valor |
 |---|---|
@@ -70,4 +70,4 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | Ubuntu Server (`srv-ubuntu`) | ____ | ____ | ____ | ____ |
 | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ |
 
-
+\* Sin confirmar: comprobar en Kali con `nproc` y quitar el asterisco. El nombre `atacante-kali` se decidió el 2026-12-07; falta confirmar con `VBoxManage list vms` que la VM ya esté renombrada en VirtualBox.
