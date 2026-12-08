@@ -25,3 +25,6 @@ id_ed25519*
 __pycache__/
 *.pyc
 .venv/
+
+# Configuración local de Claude Code (no subir)
+.claude/settings.local.json
