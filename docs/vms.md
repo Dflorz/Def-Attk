@@ -42,7 +42,7 @@ Get-FileHash .\archivo.7z -Algorithm SHA256
 
 El hash de arriba prueba que el `.7z` no está dañado, pero no que sea auténtico: si alguien manipulara la página de descarga, cambiaría el archivo y el hash a la vez. Para comprobar la autenticidad se verifica que el archivo de hashes (`SHA256SUMS`) esté firmado con la llave oficial de Kali, siguiendo la guía [Download Kali Linux Images Securely](https://www.kali.org/docs/introduction/download-images-securely).
 
-Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Signing Key (2025) ..."`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal: solo indica que no has firmado tú esa llave. Lo importante es que la huella que muestra `gpg --fingerprint` coincida con la oficial (pasos completos en la [nota del 2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic)).
+Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Signing Key (2025) ..."`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal: solo indica que no has firmado tú esa llave. Lo importante es que la huella que muestra `gpg --fingerprint` coincida con la oficial (pasos completos en la [nota del 2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes)).
 
 | Campo | Valor |
 |---|---|
@@ -58,7 +58,7 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
 | pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
-| Ubuntu Server LTS | Servidor a defender | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 | Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 
 ## Recursos asignados
