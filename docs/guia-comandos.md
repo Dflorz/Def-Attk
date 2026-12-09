@@ -206,8 +206,8 @@ wc -l auth.log
 
 | Comando | Para qué sirve | Ejemplo | Nota |
 |---|---|---|---|
-| `wget -q -O - URL \| gpg --import` | Descarga una llave pública y la importa al llavero de GPG sin guardarla en disco. | `wget -q -O - https://archive.kali.org/archive-key.asc \| gpg --import` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
-| `gpg --fingerprint` | Muestra la huella de una llave para compararla con la oficial. | `gpg --fingerprint 827C8569F2518CC677FECA1AED65462EC8D5E4C5` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
-| `wget -q URL{a,b}` | Descarga varios archivos a la vez usando llaves `{}` de Bash. | `wget -q https://cdimage.kali.org/kali-2026.3/SHA256SUMS{.gpg,}` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
-| `gpg --verify FIRMA ARCHIVO` | Comprueba que un archivo está firmado por la llave importada (`Good signature`). | `gpg --verify SHA256SUMS.gpg SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
-| `grep -i HASH SHA256SUMS` | Comprueba que el hash calculado aparece en el archivo de hashes firmado. | `grep -i 84863c4f... SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) |
+| `wget -q -O - URL \| gpg --import` | Descarga una llave pública y la importa al llavero de GPG sin guardarla en disco. | `wget -q -O - https://archive.kali.org/archive-key.asc \| gpg --import` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
+| `gpg --fingerprint` | Muestra la huella de una llave para compararla con la oficial. | `gpg --fingerprint 827C8569F2518CC677FECA1AED65462EC8D5E4C5` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
+| `wget -q URL{a,b}` | Descarga varios archivos a la vez usando llaves `{}` de Bash. | `wget -q https://cdimage.kali.org/kali-2026.3/SHA256SUMS{.gpg,}` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
+| `gpg --verify FIRMA ARCHIVO` | Comprueba que un archivo está firmado por la llave importada (`Good signature`). | `gpg --verify SHA256SUMS.gpg SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
+| `grep -i HASH SHA256SUMS` | Comprueba que el hash calculado aparece en el archivo de hashes firmado. | `grep -i 84863c4f... SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |

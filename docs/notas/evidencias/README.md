@@ -6,7 +6,7 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 |---|---|---|---|
 | [`2026-12-02-snapshot.png`](2026-12-02-snapshot.png) | [2 dic](../2026-12-02.md#4-snapshot) | Snapshot `limpia-recien-importada` de la VM de Kali. | Subida |
 | `2026-12-02-sha256-kali.png` | [2 dic](../2026-12-02.md#2-verificación-de-integridad-sha256) | El SHA256 calculado del `.7z` de Kali coincide con el oficial. | **Pendiente** |
-| `2026-12-07-gpg-verify-kali.txt` | [2 dic](../2026-12-02.md#firma-gpg-del-archivo-de-hashes-hecha-el-7-dic) | La firma de `SHA256SUMS` es de la llave oficial de Kali y el hash del `.7z` está en él. | **Pendiente** |
+| `2026-12-07-gpg-verify-kali.txt` | [2 dic](../2026-12-02.md#firma-gpg-del-archivo-de-hashes) | La firma de `SHA256SUMS` es de la llave oficial de Kali y el hash del `.7z` está en él. | **Pendiente** |
 | [`2026-12-04-reporte-anonimo.txt`](2026-12-04-reporte-anonimo.txt) | [4 dic](../2026-12-04.md) | Salida del pipeline top 5 de IP con intentos fallidos (anonimizada). | Subida |
 
 ## Verificación de la imagen de Kali
