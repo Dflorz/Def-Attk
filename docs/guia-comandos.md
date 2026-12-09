@@ -200,6 +200,7 @@ wc -l auth.log
 | `dig TIPO` | Consulta un tipo de registro concreto (A, AAAA, MX, CNAME…). | `dig MX kali.org` | [5 dic](notas/2026-12-05.md) |
 | `traceroute` | Muestra los saltos (routers) hasta un destino. | `traceroute kali.org` | [5 dic](notas/2026-12-05.md) |
 | `sudo apt install` | Instala un paquete. | `sudo apt install traceroute` | [5 dic](notas/2026-12-05.md) |
+| `ipcalc` | Calcula red, máscara, broadcast, rango de hosts y número de hosts de una IP con prefijo, para comprobar un cálculo de subnetting. | `ipcalc 10.10.20.77/26` | [7 dic](notas/2026-12-07.md) |
 
 ## 15. Verificar descargas (GPG)
 
