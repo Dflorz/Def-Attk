@@ -64,7 +64,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 4 dic | Bash: redirecciones, pipes, grep, awk y sed | [2026-12-04](docs/notas/2026-12-04.md) |
 | 5 dic | Redes I: OSI, TCP/IP, IP, puertos y DNS | [2026-12-05](docs/notas/2026-12-05.md) |
 | 7 dic | Subnetting I (CIDR): máscaras, método del salto e ipcalc | [2026-12-07](docs/notas/2026-12-07.md) |
-| 9 dic | Subnetting II y direccionamiento del laboratorio: VLSM y plan de IPs (en preparación) | [2026-12-09](docs/notas/2026-12-09.md) |
+| 9 dic | Subnetting II y direccionamiento del laboratorio (por llenar) | [2026-12-09](docs/notas/2026-12-09.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
