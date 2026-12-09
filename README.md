@@ -51,7 +51,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 | Etapa | Fechas | Avance |
 |---|---|---|
-| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▱▱▱▱▱▱▱` 27 % (4 de 15 sesiones) |
+| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▱▱▱▱▱▱▱` 33 % (5 de 15 sesiones) |
 | 2 · Python | 21 dic 2026 a 2 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 
@@ -63,7 +63,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 3 dic | Linux básico: navegación, archivos y permisos | [2026-12-03](docs/notas/2026-12-03.md) |
 | 4 dic | Bash: redirecciones, pipes, grep, awk y sed | [2026-12-04](docs/notas/2026-12-04.md) |
 | 5 dic | Redes I: OSI, TCP/IP, IP, puertos y DNS | [2026-12-05](docs/notas/2026-12-05.md) |
-| 7 dic | Subnetting I (CIDR) · **pendiente de llenar** | [2026-12-07](docs/notas/2026-12-07.md) |
+| 7 dic | Subnetting I (CIDR): máscaras, método del salto e ipcalc | [2026-12-07](docs/notas/2026-12-07.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
