@@ -63,6 +63,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 3 dic | Linux básico: navegación, archivos y permisos | [2026-12-03](docs/notas/2026-12-03.md) |
 | 4 dic | Bash: redirecciones, pipes, grep, awk y sed | [2026-12-04](docs/notas/2026-12-04.md) |
 | 5 dic | Redes I: OSI, TCP/IP, IP, puertos y DNS | [2026-12-05](docs/notas/2026-12-05.md) |
+| 7 dic | Subnetting I (CIDR) · **pendiente de llenar** | [2026-12-07](docs/notas/2026-12-07.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
