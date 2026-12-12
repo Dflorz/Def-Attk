@@ -65,6 +65,8 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 5 dic | Redes I: OSI, TCP/IP, IP, puertos y DNS | [2026-12-05](docs/notas/2026-12-05.md) |
 | 7 dic | Subnetting I (CIDR): máscaras, método del salto e ipcalc | [2026-12-07](docs/notas/2026-12-07.md) |
 | 9 dic | Subnetting II y direccionamiento del laboratorio: subredes iguales, VLSM y plan de IPs del lab | [2026-12-09](docs/notas/2026-12-09.md) |
+| 10 dic | Wireshark (en preparación) | [2026-12-10](docs/notas/2026-12-10.md) |
+| 11 dic | VLAN, NAT, firewall y diseño del lab v1 (en preparación) | [2026-12-11](docs/notas/2026-12-11.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
