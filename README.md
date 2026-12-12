@@ -67,6 +67,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 9 dic | Subnetting II y direccionamiento del laboratorio: subredes iguales, VLSM y plan de IPs del lab | [2026-12-09](docs/notas/2026-12-09.md) |
 | 10 dic | Wireshark (en preparación) | [2026-12-10](docs/notas/2026-12-10.md) |
 | 11 dic | VLAN, NAT, firewall y diseño del lab v1 (en preparación) | [2026-12-11](docs/notas/2026-12-11.md) |
+| 12 dic | Nmap I (en preparación) | [2026-12-12](docs/notas/2026-12-12.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
