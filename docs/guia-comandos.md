@@ -54,6 +54,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 | `chmod 600` | `rw-------`: el usuario lee y escribe; grupo y otros, nada. Para datos sensibles. | `chmod 600 notas/credenciales-prueba.txt` | [3 dic](notas/2026-12-03.md) |
 | `chmod 755` | `rwxr-xr-x`: el usuario todo; grupo y otros, leer y ejecutar. | `chmod 755 scripts` | [3 dic](notas/2026-12-03.md) |
 | `chmod 750` | `rwxr-x---`: el usuario todo; grupo leer y ejecutar; otros, nada. | `chmod 750 notas` | [3 dic](notas/2026-12-03.md) |
+| `sudo` | Ejecuta un comando como administrador (root). | `sudo mkdir -p /tmp/prueba-permisos/notas` | [3 dic](notas/2026-12-03.md) |
 | `sudo adduser` | Crea un usuario nuevo con su carpeta y contraseña. | `sudo adduser practica` | [3 dic](notas/2026-12-03.md) |
 | `sudo -u` | Ejecuta un comando como otro usuario (sirve para probar permisos). | `sudo -u practica ls /home/kali/Def-Attk/notas` | [3 dic](notas/2026-12-03.md) |
 | `id` | Muestra el UID, el GID y los grupos de un usuario. | `id practica` | [3 dic](notas/2026-12-03.md) |
@@ -200,6 +201,7 @@ wc -l auth.log
 | `dig TIPO` | Consulta un tipo de registro concreto (A, AAAA, MX, CNAME…). | `dig MX kali.org` | [5 dic](notas/2026-12-05.md) |
 | `traceroute` | Muestra los saltos (routers) hasta un destino. | `traceroute kali.org` | [5 dic](notas/2026-12-05.md) |
 | `sudo apt install` | Instala un paquete. | `sudo apt install traceroute` | [5 dic](notas/2026-12-05.md) |
+| `sudo apt install -y` | Instala un paquete sin preguntar confirmación. | `sudo apt install ipcalc -y` | [7 dic](notas/2026-12-07.md) |
 | `ipcalc` | Calcula red, máscara, broadcast, rango de hosts y número de hosts de una IP con prefijo, para comprobar un cálculo de subnetting. | `ipcalc 10.10.20.77/26` | [7 dic](notas/2026-12-07.md) |
 
 ## 15. Verificar descargas (GPG)
