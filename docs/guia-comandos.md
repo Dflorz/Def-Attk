@@ -19,6 +19,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 13. [PowerShell (anfitrión Windows)](#13-powershell-anfitrión-windows)
 14. [Redes](#14-redes)
 15. [Verificar descargas (GPG)](#15-verificar-descargas-gpg)
+16. [Wireshark: filtros de visualización](#16-wireshark-filtros-de-visualización)
 
 ---
 
@@ -201,6 +202,7 @@ wc -l auth.log
 | `traceroute` | Muestra los saltos (routers) hasta un destino. | `traceroute kali.org` | [5 dic](notas/2026-12-05.md) |
 | `sudo apt install` | Instala un paquete. | `sudo apt install traceroute` | [5 dic](notas/2026-12-05.md) |
 | `ipcalc` | Calcula red, máscara, broadcast, rango de hosts y número de hosts de una IP con prefijo, para comprobar un cálculo de subnetting. | `ipcalc 10.10.20.77/26` | [7 dic](notas/2026-12-07.md) |
+| `curl -I` | Pide solo las cabeceras de una página (petición `HEAD`); sirve para generar tráfico HTTP o HTTPS corto y fácil de seguir en Wireshark. | `curl -I http://example.com` | [10 dic](notas/2026-12-10.md#23-el-handshake-de-tcp) |
 
 ## 15. Verificar descargas (GPG)
 
@@ -211,3 +213,16 @@ wc -l auth.log
 | `wget -q URL{a,b}` | Descarga varios archivos a la vez usando llaves `{}` de Bash. | `wget -q https://cdimage.kali.org/kali-2026.3/SHA256SUMS{.gpg,}` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
 | `gpg --verify FIRMA ARCHIVO` | Comprueba que un archivo está firmado por la llave importada (`Good signature`). | `gpg --verify SHA256SUMS.gpg SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
 | `grep -i HASH SHA256SUMS` | Comprueba que el hash calculado aparece en el archivo de hashes firmado. | `grep -i 84863c4f... SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
+
+## 16. Wireshark: filtros de visualización
+
+Se escriben en la barra de filtro de Wireshark (no en la terminal). Solo ocultan paquetes de la vista; la captura no cambia.
+
+| Filtro | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `icmp` | Muestra solo el tráfico ICMP (los Echo request y Echo reply de `ping`). | `icmp` | [10 dic](notas/2026-12-10.md#21-ping-icmp) |
+| `dns` | Muestra solo las consultas y respuestas DNS. | `dns` | [10 dic](notas/2026-12-10.md#22-dns) |
+| `tcp.flags.syn == 1` | Muestra los segmentos con la bandera SYN (el SYN y el SYN/ACK del handshake). | `tcp.flags.syn == 1 \|\| http` | [10 dic](notas/2026-12-10.md#23-el-handshake-de-tcp) |
+| `A \|\| B` | Muestra los paquetes que cumplen uno u otro filtro (O lógico). | `tcp.flags.syn == 1 \|\| http` | [10 dic](notas/2026-12-10.md#23-el-handshake-de-tcp) |
+| `http` | Muestra solo las peticiones y respuestas HTTP (texto plano). | `http` | [10 dic](notas/2026-12-10.md#23-el-handshake-de-tcp) |
+| `tls` | Muestra solo el tráfico TLS (Client Hello, Server Hello, Application Data de HTTPS). | `tls` | [10 dic](notas/2026-12-10.md#24-http-frente-a-https) |
