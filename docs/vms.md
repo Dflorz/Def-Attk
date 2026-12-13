@@ -6,7 +6,7 @@
 |---|---|
 | Sistema anfitrión | Windows |
 | Versión de VirtualBox | 7.2.8 r173730 (Qt6.8.0 on windows) |
-| Extension Pack instalado (sí/no, versión) | No |
+| Extension Pack instalado | No |
 
 ## Kali Linux (imagen de VM)
 
@@ -70,7 +70,6 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | Ubuntu Server (`srv-ubuntu`) | ____ | ____ | ____ | Red interna `lab-servidores` (10.10.20.10) |
 | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | Red interna `lab-vulnerable` (10.10.30.10), nunca NAT ni puente |
 
-\* Sin confirmar: comprobar en Kali con `nproc` y quitar el asterisco. El nombre `atacante-kali` se decidió el 2026-12-07; falta confirmar con `VBoxManage list vms` que la VM ya esté renombrada en VirtualBox.
 
 Las IP y los adaptadores salen del [plan de direccionamiento](direccionamiento.md). El 5.º adaptador del firewall no aparece en la interfaz gráfica de VirtualBox: se crea con la VM apagada con `VBoxManage modifyvm fw-pfsense --nic5 hostonly --hostonlyadapter5 "VirtualBox Host-Only Ethernet Adapter"` (detalle en `direccionamiento.md`).
 
