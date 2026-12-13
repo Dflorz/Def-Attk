@@ -71,20 +71,23 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
+En las notas, lo que escribo yo va como texto normal. Lo que añade Claude al revisarlas va en bloques marcados como **Corrección** o **Complemento**. Las analogías las propone Claude y las reviso yo.
+
 ## Arquitectura prevista
 
 El diagrama completo está arriba; su fuente editable es [`docs/diagramas/arquitectura-laboratorio.drawio`](docs/diagramas/).
 
-| Máquina | Rol | Red (supuesto) | Servicios |
+| Máquina | Rol | Red | Servicios |
 |---|---|---|---|
-| pfSense u OPNsense | Firewall y router entre segmentos, DHCP | WAN (NAT) + 3 interfaces internas | Reglas con denegación por defecto |
-| Kali Linux | Atacante | 10.10.10.0/24 | Nmap, Hydra, Wireshark |
-| Ubuntu Server | Servidor a defender | 10.10.20.0/24 | SSH, servidor web, ufw, fail2ban |
-| Metasploitable 2 o DVWA | Máquina vulnerable | 10.10.30.0/24 | FTP y otros servicios inseguros a propósito |
+| pfSense u OPNsense | Firewall y router entre segmentos, DHCP | WAN (NAT) + 3 redes internas (10.10.10.1, 10.10.20.1, 10.10.30.1) + gestión 192.168.56.2 | Reglas con denegación por defecto |
+| Kali Linux | Atacante | 10.10.10.10 (10.10.10.0/24) | Nmap, Hydra, Wireshark |
+| Ubuntu Server | Servidor a defender | 10.10.20.10 (10.10.20.0/24) | SSH, servidor web, ufw, fail2ban |
+| Metasploitable 2 o DVWA | Máquina vulnerable | 10.10.30.10 (10.10.30.0/24) | FTP y otros servicios inseguros a propósito |
 
 **Reglas clave:**
 - La máquina vulnerable **nunca** tiene salida a Internet ni adaptador en modo puente.
 - Cada segmento usa una "Red interna" de VirtualBox distinta; solo el firewall las une.
+- El firewall solo se administra desde la red de gestión (solo-anfitrión, `192.168.56.0/24`), nunca desde la red atacante. Plan completo en [`docs/direccionamiento.md`](docs/direccionamiento.md).
 - Antes de cada ataque se toma un snapshot de las VMs implicadas.
 
 ## Requisitos

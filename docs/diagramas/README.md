@@ -8,4 +8,4 @@
 
 ![Arquitectura del laboratorio](arquitectura-laboratorio.svg)
 
-Los valores marcados con `*` son supuestos (IP de hosts `.10`, gateways `.1`, nombres de las redes internas y reglas del firewall). Se confirman el 9 dic (subnetting II y direccionamiento) y el 17 dic (diagrama de red v1). Al cambiar el `.drawio`, vuelve a exportar el SVG y el PNG desde draw.io (Archivo → Exportar como).
+Las IP, las redes y la red de gestión siguen el [plan de direccionamiento](../direccionamiento.md) (decidido el 9 dic, con la red de gestión añadida el 11 dic); las reglas, la [nota del 11 dic](../notas/2026-12-11.md#21-reglas-del-firewall). Si cambia el plan, se cambia primero en `direccionamiento.md` y luego aquí. Al cambiar el `.drawio`, vuelve a exportar el SVG y el PNG desde draw.io (Archivo → Exportar como).
