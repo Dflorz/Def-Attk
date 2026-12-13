@@ -65,9 +65,27 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
-| Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ |
-| Kali (`atacante-kali`) | 4 GB | 2 * | ____ | NAT (IP 10.0.2.15, gateway 10.0.2.2) |
-| Ubuntu Server (`srv-ubuntu`) | ____ | ____ | ____ | ____ |
-| Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ |
+| Firewall (`fw-pfsense`) | ____ | ____ | ____ | 1 NAT (em0, WAN) · 2 red interna `lab-atacante` (em1) · 3 red interna `lab-servidores` (em2) · 4 red interna `lab-vulnerable` (em3) · 5 solo-anfitrión, gestión 192.168.56.2 (em4, se crea con `VBoxManage`) |
+| Kali (`atacante-kali`) | 4 GB | 2 * | ____ | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
+| Ubuntu Server (`srv-ubuntu`) | ____ | ____ | ____ | Red interna `lab-servidores` (10.10.20.10) |
+| Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | Red interna `lab-vulnerable` (10.10.30.10), nunca NAT ni puente |
 
 \* Sin confirmar: comprobar en Kali con `nproc` y quitar el asterisco. El nombre `atacante-kali` se decidió el 2026-12-07; falta confirmar con `VBoxManage list vms` que la VM ya esté renombrada en VirtualBox.
+
+Las IP y los adaptadores salen del [plan de direccionamiento](direccionamiento.md). El 5.º adaptador del firewall no aparece en la interfaz gráfica de VirtualBox: se crea con la VM apagada con `VBoxManage modifyvm fw-pfsense --nic5 hostonly --hostonlyadapter5 "VirtualBox Host-Only Ethernet Adapter"` (detalle en `direccionamiento.md`).
+
+## Antes de pasar Kali a la red interna (9 ene)
+
+Mientras Kali tenga NAT puede instalar paquetes; en `lab-atacante` solo tendrá salida cuando se activen las reglas 8 y 9 del firewall ([nota del 11 dic](notas/2026-12-11.md#21-reglas-del-firewall)). Antes del cambio:
+
+| Qué | Comando o paso | Estado |
+|---|---|---|
+| Actualizar Kali | `sudo apt update && sudo apt full-upgrade -y` | _Pendiente_ |
+| Hydra (ataque 1, 12 ene) | `sudo apt install hydra -y` (suele venir en Kali; comprobar con `hydra -h`) | _Pendiente_ |
+| `ipcalc` | Instalado el 7 dic | Hecho |
+| Wireshark | Ya está (se usó el 10 dic) | Hecho |
+| Nmap (9 ene) | Viene en Kali; comprobar con `nmap --version` | _Pendiente_ |
+| Cambiar la contraseña por defecto | `passwd` (plan del 15 dic) | _Pendiente_ |
+| IP fija 10.10.10.10 | Decidir: `nmcli` dentro de Kali o reserva DHCP (*static mapping*) en pfSense | _Decisión pendiente de Diego_ |
+| VMs fuera de OneDrive | Están en `C:\VMs\` desde el 9 dic; crear `fw-pfsense` también ahí | Hecho |
+

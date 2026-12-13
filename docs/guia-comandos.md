@@ -152,6 +152,12 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 
 > La columna 11 solo es la IP en este formato de log. En una línea `Failed password for invalid user admin from ...` la IP pasa a la columna 13.
 
+> **Para el `auth.log` real de Ubuntu (16 dic):** en versiones recientes la marca de tiempo viene en formato ISO (`2026-12-16T14:05:01.123456-05:00`), que es una sola palabra, y la IP ya no está en `$11`. Esta versión no depende de la columna: recorre los campos de la línea (`NF` = número de campos) y, cuando encuentra la palabra `from`, imprime la siguiente, que es la IP. Sirve también para `invalid user`.
+>
+> ```bash
+> grep "Failed password" auth.log | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}' | sort | uniq -c | sort -rn | head -5
+> ```
+
 ### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
 
 ```bash
