@@ -71,6 +71,8 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
+Correcciones que tengo que aplicar yo (comandos en las VM, capturas, decisiones), con su fecha y el archivo donde van: [correcciones](correcciones/correcciones.md).
+
 En las notas, lo que escribo yo va como texto normal. Lo que añade Claude al revisarlas va en bloques marcados como **Corrección** o **Complemento**. Las analogías las propone Claude y las reviso yo.
 
 ## Arquitectura prevista
@@ -170,6 +172,8 @@ Bloques diarios a las 14:00 (2 h entre semana, 3 h los sábados; 1–2 h entre e
 ├── README.md
 ├── LICENSE             # licencia MIT
 ├── ETICA.md            # aviso de uso ético
+├── correcciones/
+│   └── correcciones.md # correcciones pendientes que aplico yo, con fecha
 ├── docs/
 │   ├── diagramas/          # .drawio y exportaciones PNG/SVG
 │   ├── guia-comandos.md    # guía de comandos Linux, Bash y redes
