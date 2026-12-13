@@ -21,7 +21,7 @@ Plan de subredes e IPs del laboratorio. Se definió el 9 dic (subnetting II) y e
 | fw-pfsense | 4 | em3 | OPT3 → `VULNERABLE` | 10.10.30.1/24 | Vulnerable (`lab-vulnerable`) |
 | fw-pfsense | 5 (solo con `VBoxManage`) | em4 | LAN → `MGMT` | 192.168.56.2/24 | Gestión (solo-anfitrión) |
 | PC anfitrión (Windows) | — | Adaptador solo-anfitrión | — | 192.168.56.1/24 | Gestión (solo-anfitrión) |
-| atacante-kali | 1 | eth0 | — | 10.10.10.10/24 | Atacante (`lab-atacante`) |
+| atacante | 1 | eth0 | — | 10.10.10.10/24 | Atacante (`lab-atacante`) |
 | srv-ubuntu | 1 | enp0s3 | — | 10.10.20.10/24 | Servidores (`lab-servidores`) |
 | vuln-meta2 | 1 | eth0 | — | 10.10.30.10/24 | Vulnerable (`lab-vulnerable`) |
 
