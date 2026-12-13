@@ -5,8 +5,8 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 | Archivo | Nota | Qué prueba | Estado |
 |---|---|---|---|
 | [`2026-12-02-snapshot.png`](2026-12-02-snapshot.png) | [2 dic](../2026-12-02.md#4-snapshot) | Snapshot `limpia-recien-importada` de la VM de Kali. | Subida |
-| `2026-12-02-sha256-kali.png` | [2 dic](../2026-12-02.md#2-verificación-de-integridad-sha256) | El SHA256 calculado del `.7z` de Kali coincide con el oficial. | **Pendiente** |
-| `2026-12-07-gpg-verify-kali.txt` | [2 dic](../2026-12-02.md#firma-gpg-del-archivo-de-hashes) | La firma de `SHA256SUMS` es de la llave oficial de Kali y el hash del `.7z` está en él. | **Pendiente** |
+| [`2026-12-02-SHA256.md`](2026-12-02-SHA256.md) | [2 dic](../2026-12-02.md#2-verificación-de-integridad-sha256) | Captura de `Get-FileHash`: el SHA256 calculado del `.7z` de Kali coincide con el oficial. | Subida (13 dic; imagen alojada en GitHub) |
+| [`2026-12-02-GPG.md`](2026-12-02-GPG.md) | [2 dic](../2026-12-02.md#firma-gpg-del-archivo-de-hashes) | Captura de `gpg --verify` y `grep`: `Good signature`, huella `827C 8569 … C8D5 E4C5` y el hash del `.7z` está en `SHA256SUMS`. | Subida (13 dic; imagen alojada en GitHub) |
 | [`2026-12-04-reporte-anonimo.txt`](2026-12-04-reporte-anonimo.txt) | [4 dic](../2026-12-04.md) | Salida del pipeline top 5 de IP con intentos fallidos (anonimizada). | Subida |
 | `2026-12-10-icmp.png` | [10 dic](../2026-12-10.md#21-ping-icmp) | Captura de Wireshark con el filtro `icmp` (`ping -c 4 kali.org`). | **Pendiente** (hoy solo está como imagen de GitHub, fuera del repo) |
 | `2026-12-10-dns.png` | [10 dic](../2026-12-10.md#22-dns) | Captura con el filtro `dns` (`dig kali.org`). Antes de subirla, comprueba que no se ve la IP del DNS de tu proveedor. | **Pendiente** (imagen de GitHub, fuera del repo) |
@@ -21,16 +21,7 @@ Resumen en [`docs/vms.md`](../../vms.md#resumen-de-la-verificación).
 |---|---|---|---|---|
 | `kali-linux-2026.3-virtualbox-amd64.7z` | `84863C4FA46B2F1B29B152348583C6FB20F68F91971617C0D684E0EB163AAB6D` | `84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d` | Coinciden | OK (7 dic) |
 
-Qué falta subir a esta carpeta:
-
-1. **`2026-12-02-sha256-kali.png`**: captura de PowerShell con `Get-FileHash ... -Algorithm SHA256` y el hash en pantalla. Si ya no la tienes, vuelve a correr el comando sobre el `.7z` y captura el resultado (anota en la nota que se repitió el día que lo hagas).
-2. **`2026-12-07-gpg-verify-kali.txt`**: la salida de la terminal de Kali al correr `gpg --fingerprint`, `gpg --verify SHA256SUMS.gpg SHA256SUMS` y el `grep -i` del hash. Se puede guardar directo con:
-
-   ```bash
-   { gpg --fingerprint 827C8569F2518CC677FECA1AED65462EC8D5E4C5; gpg --verify SHA256SUMS.gpg SHA256SUMS; grep -i 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d SHA256SUMS; } > 2026-12-07-gpg-verify-kali.txt 2>&1
-   ```
-
-   (`gpg --verify` escribe su resultado en la salida de errores, por eso va `2>&1`.)
+Las dos evidencias de la verificación están subidas (ver la tabla de arriba).
 
 ## Capturas de Wireshark del 10 dic
 

@@ -16,7 +16,7 @@ Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO
 
 | Archivo | SHA256 calculado | SHA256 oficial | Resultado | Firma GPG de `SHA256SUMS` | Evidencia |
 |---|---|---|---|---|---|
-| `kali-linux-2026.3-virtualbox-amd64.7z` | `84863c4f…163aab6d` | `84863c4f…163aab6d` | Coinciden (2026-12-02) | OK: `Good signature`, verificada el 2026-12-07 | Captura de `Get-FileHash`: **pendiente**. Salida de `gpg --verify`: **pendiente** ([qué subir](notas/evidencias/README.md#verificación-de-la-imagen-de-kali)) |
+| `kali-linux-2026.3-virtualbox-amd64.7z` | `84863c4f…163aab6d` | `84863c4f…163aab6d` | Coinciden (2026-12-02) | OK: `Good signature`, verificada el 2026-12-07 | [Captura de `Get-FileHash`](notas/evidencias/2026-12-02-SHA256.md). [Captura de `gpg --verify`](notas/evidencias/2026-12-02-GPG.md) |
 
 Los hashes completos están en las tablas de abajo y en la [nota del 2 dic](notas/2026-12-02.md#2-verificación-de-integridad-sha256).
 
