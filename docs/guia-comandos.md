@@ -20,6 +20,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 14. [Redes](#14-redes)
 15. [Verificar descargas (GPG)](#15-verificar-descargas-gpg)
 16. [Wireshark: filtros de visualización](#16-wireshark-filtros-de-visualización)
+17. [Servicios y escaneo (Nmap)](#17-servicios-y-escaneo-nmap)
 
 ---
 
@@ -152,12 +153,6 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 
 > La columna 11 solo es la IP en este formato de log. En una línea `Failed password for invalid user admin from ...` la IP pasa a la columna 13.
 
-> **Para el `auth.log` real de Ubuntu (16 dic):** en versiones recientes la marca de tiempo viene en formato ISO (`2026-12-16T14:05:01.123456-05:00`), que es una sola palabra, y la IP ya no está en `$11`. Esta versión no depende de la columna: recorre los campos de la línea (`NF` = número de campos) y, cuando encuentra la palabra `from`, imprime la siguiente, que es la IP. Sirve también para `invalid user`.
->
-> ```bash
-> grep "Failed password" auth.log | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}' | sort | uniq -c | sort -rn | head -5
-> ```
-
 ### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
 
 ```bash
@@ -232,3 +227,23 @@ Se escriben en la barra de filtro de Wireshark (no en la terminal). Solo ocultan
 | `A \|\| B` | Muestra los paquetes que cumplen uno u otro filtro (O lógico). | `tcp.flags.syn == 1 \|\| http` | [10 dic](notas/2026-12-10.md#23-el-handshake-de-tcp) |
 | `http` | Muestra solo las peticiones y respuestas HTTP (texto plano). | `http` | [10 dic](notas/2026-12-10.md#23-el-handshake-de-tcp) |
 | `tls` | Muestra solo el tráfico TLS (Client Hello, Server Hello, Application Data de HTTPS). | `tls` | [10 dic](notas/2026-12-10.md#24-http-frente-a-https) |
+| `tcp.port == N` | Muestra solo el tráfico TCP que va o viene del puerto N. | `tcp.port == 22` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `A && B` | Muestra los paquetes que cumplen los dos filtros (Y lógico). | `tcp.flags.syn == 1 && tcp.flags.ack == 0` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 0` | Muestra solo los SYN que inician conexión (sin el SYN/ACK); una avalancha de ellos delata un escaneo. | `tcp.flags.syn == 1 && tcp.flags.ack == 0` | [12 dic](notas/2026-12-12.md#3-práctica) |
+
+## 17. Servicios y escaneo (Nmap)
+
+Solo contra mis propias VM (en el 12 dic, `127.0.0.1`).
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `sudo systemctl start` | Arranca un servicio del sistema. | `sudo systemctl start ssh` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `python3 -m http.server PUERTO` | Levanta un servidor web de prueba que sirve la carpeta actual en ese puerto. | `python3 -m http.server 8080` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `grep -E ':A\|:B'` | Filtra la salida de `ss` para ver solo esos puertos. | `ss -tuln \| grep -E ':22\|:8080'` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `nmap IP` | Escanea los 1000 puertos TCP más comunes de un equipo. | `nmap 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `nmap -p` | Escanea solo los puertos indicados (lista, rango o `-p-` para los 65535). | `nmap -p 22,80,8080 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `nmap -sV` | Identifica el programa y la versión detrás de cada puerto abierto. | `nmap -sV -p 22,8080 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `nmap -sS` | Escaneo SYN ("medio abierto"): corta con RST sin completar la conexión. | `sudo nmap -sS -p 22 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `nmap -sT` | Escaneo connect: completa el handshake TCP. No necesita sudo. | `nmap -sT -p 22 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `sudo iptables -A INPUT ... -j DROP` | Agrega una regla que descarta en silencio lo que entra a ese puerto (Nmap lo ve `filtered`). | `sudo iptables -A INPUT -p tcp --dport 8080 -j DROP` | [12 dic](notas/2026-12-12.md#34-puerto-filtered) |
+| `sudo iptables -D INPUT ...` | Borra esa misma regla (se escribe igual, con `-D`). | `sudo iptables -D INPUT -p tcp --dport 8080 -j DROP` | [12 dic](notas/2026-12-12.md#34-puerto-filtered) |
