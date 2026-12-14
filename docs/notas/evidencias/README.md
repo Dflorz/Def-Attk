@@ -4,7 +4,7 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 
 | Archivo | Nota | Qué prueba | Estado |
 |---|---|---|---|
-| [`2026-12-02-snapshot.png`](2026-12-02-snapshot.png) | [2 dic](../2026-12-02.md#4-snapshot) | Snapshot `limpia-recien-importada` de la VM de Kali. | Subida |
+| [`2026-12-02-snapshot.png`](2026-12-02-snapshot.png) | [2 dic](../2026-12-02.md#3-snapshot) | Snapshot `limpia-recien-importada` de la VM de Kali. | Subida |
 | [`2026-12-02-SHA256.md`](2026-12-02-SHA256.md) | [2 dic](../2026-12-02.md#2-verificación-de-integridad-sha256) | Captura de `Get-FileHash`: el SHA256 calculado del `.7z` de Kali coincide con el oficial. | Subida (13 dic; imagen alojada en GitHub) |
 | [`2026-12-02-GPG.md`](2026-12-02-GPG.md) | [2 dic](../2026-12-02.md#firma-gpg-del-archivo-de-hashes) | Captura de `gpg --verify` y `grep`: `Good signature`, huella `827C 8569 … C8D5 E4C5` y el hash del `.7z` está en `SHA256SUMS`. | Subida (13 dic; imagen alojada en GitHub) |
 | [`2026-12-04-reporte-anonimo.txt`](2026-12-04-reporte-anonimo.txt) | [4 dic](../2026-12-04.md) | Salida del pipeline top 5 de IP con intentos fallidos (anonimizada). | Subida |
