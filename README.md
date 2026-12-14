@@ -51,7 +51,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 | Etapa | Fechas | Avance |
 |---|---|---|
-| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▱▱▱▱▱` 53 % (8 de 15 sesiones) |
+| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▱▱▱▱` 60 % (9 de 15 sesiones) |
 | 2 · Python | 21 dic 2026 a 2 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 
@@ -67,7 +67,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 9 dic | Subnetting II y direccionamiento del laboratorio: subredes iguales, VLSM y plan de IPs del lab | [2026-12-09](docs/notas/2026-12-09.md) |
 | 10 dic | Wireshark: ICMP, DNS, handshake TCP y HTTP frente a HTTPS | [2026-12-10](docs/notas/2026-12-10.md) |
 | 11 dic | VLAN, NAT, firewall y reglas del lab v1 | [2026-12-11](docs/notas/2026-12-11.md) |
-| 12 dic | Nmap I (en preparación) | [2026-12-12](docs/notas/2026-12-12.md) |
+| 12 dic | Nmap I: estados de los puertos, -sS frente a -sT, -sV y un puerto filtered con iptables (hecha el 13 dic) | [2026-12-12](docs/notas/2026-12-12.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
