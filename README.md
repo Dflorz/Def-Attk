@@ -73,7 +73,7 @@ Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md
 
 Correcciones que tengo que aplicar yo (comandos en las VM, capturas, decisiones), con su fecha y el archivo donde van: [correcciones](correcciones/correcciones.md).
 
-En las notas, lo que escribo yo va como texto normal. Lo que añade Claude al revisarlas va en bloques marcados como **Corrección** o **Complemento**. Las analogías las propone Claude y las reviso yo.
+En las notas, lo que escribo yo va como texto normal. Las correcciones que hace Claude al revisarlas van en bloques marcados como **Corrección**. Las analogías las propone Claude y las reviso yo.
 
 ## Arquitectura prevista
 
