@@ -58,8 +58,72 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
 | pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
-| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | ____ | ____ | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | ____ | ____ |
 | Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+
+## Ubuntu Server (`srv-ubuntu`)
+
+ISO de instalación de Ubuntu Server 26.04.1 LTS (64 bits). Los datos oficiales se consultaron el 2026-12-15; lo que queda en `____` lo completa Diego sobre su ISO descargada.
+
+| Campo | Valor |
+|---|---|
+| Nombre del archivo | `ubuntu-26.04.1-live-server-amd64.iso` |
+| Versión | 26.04.1 LTS |
+| Fuente de descarga | https://releases.ubuntu.com/26.04.1/ |
+| Archivo de hashes oficial | https://releases.ubuntu.com/26.04.1/SHA256SUMS (firma: https://releases.ubuntu.com/26.04.1/SHA256SUMS.gpg) |
+| Fecha de consulta del hash oficial | 2026-12-15 |
+| SHA256 oficial (releases.ubuntu.com) | cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927 |
+| Fecha de descarga | ____ |
+| SHA256 calculado por mí | ____ |
+| ¿Coinciden? (sí/no) | ____ |
+
+### Verificar el hash (Windows, PowerShell)
+
+En la carpeta donde quedó la ISO:
+
+```powershell
+Get-FileHash .\ubuntu-26.04.1-live-server-amd64.iso -Algorithm SHA256
+```
+
+PowerShell muestra el hash en mayúsculas y el oficial está en minúsculas; da igual, se comparan los caracteres. Para compararlo sin leerlo a ojo:
+
+```powershell
+(Get-FileHash .\ubuntu-26.04.1-live-server-amd64.iso -Algorithm SHA256).Hash -eq "cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927"
+```
+
+`True` = coinciden. Copia el hash calculado en la tabla de arriba.
+
+### Verificación de la firma GPG
+
+Igual que con Kali: el hash solo prueba que la ISO no está dañada; la firma de `SHA256SUMS` prueba que la lista de hashes la publicó Ubuntu. Pasos de la guía oficial [How to verify your Ubuntu download](https://ubuntu.com/tutorials/how-to-verify-ubuntu), en Kali o en una terminal con `gpg`:
+
+```bash
+# 1. Descargar la lista de hashes y su firma
+wget https://releases.ubuntu.com/26.04.1/SHA256SUMS
+wget https://releases.ubuntu.com/26.04.1/SHA256SUMS.gpg
+
+# 2. Ver qué llave firmó el archivo
+gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS
+
+# 3. Importar esa llave desde el servidor de llaves de Ubuntu
+gpg --keyid-format long --keyserver hkp://keyserver.ubuntu.com --recv-keys 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092
+
+# 4. Comprobar la huella y repetir la verificación
+gpg --fingerprint 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092
+gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS
+
+# 5. (Con la ISO en la misma carpeta) comprobar el hash contra la lista firmada
+sha256sum -c SHA256SUMS 2>&1 | grep OK
+```
+
+Resultado esperado: `gpg: Good signature from "Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>"` y la huella `8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal, igual que con Kali. En el paso 5 debe salir `ubuntu-26.04.1-live-server-amd64.iso: OK`.
+
+| Campo | Valor |
+|---|---|
+| Huella de la llave comprobada | ____ |
+| Resultado de `gpg --verify` | ____ |
+| ¿El hash de la ISO aparece en `SHA256SUMS`? (sí/no) | ____ |
+| Fecha de la verificación | ____ |
 
 ## Recursos asignados
 
