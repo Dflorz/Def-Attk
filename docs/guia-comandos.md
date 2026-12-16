@@ -21,6 +21,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 15. [Verificar descargas (GPG)](#15-verificar-descargas-gpg)
 16. [Wireshark: filtros de visualización](#16-wireshark-filtros-de-visualización)
 17. [Servicios y escaneo (Nmap)](#17-servicios-y-escaneo-nmap)
+18. [SSH y servidor web](#18-ssh-y-servidor-web)
 
 ---
 
@@ -247,3 +248,18 @@ Solo contra mis propias VM (en el 12 dic, `127.0.0.1`).
 | `nmap -sT` | Escaneo connect: completa el handshake TCP. No necesita sudo. | `nmap -sT -p 22 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
 | `sudo iptables -A INPUT ... -j DROP` | Agrega una regla que descarta en silencio lo que entra a ese puerto (Nmap lo ve `filtered`). | `sudo iptables -A INPUT -p tcp --dport 8080 -j DROP` | [12 dic](notas/2026-12-12.md#34-puerto-filtered) |
 | `sudo iptables -D INPUT ...` | Borra esa misma regla (se escribe igual, con `-D`). | `sudo iptables -D INPUT -p tcp --dport 8080 -j DROP` | [12 dic](notas/2026-12-12.md#34-puerto-filtered) |
+
+## 18. SSH y servidor web
+
+En srv-ubuntu y en Kali, dentro de la red NAT temporal `lab-temporal`.
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `sudo apt update && sudo apt upgrade -y` | Actualiza la lista de paquetes y, si eso funcionó, instala las versiones nuevas sin preguntar. | `sudo apt update && sudo apt upgrade -y` | [14 dic](notas/2026-12-14.md#31-configuración-del-servidor) |
+| `hostnamectl` | Muestra el nombre del equipo y datos del sistema (SO, kernel, si es VM). | `hostnamectl` | [14 dic](notas/2026-12-14.md#31-configuración-del-servidor) |
+| `systemctl status` | Muestra si un servicio está activo, desde cuándo y sus últimos mensajes (se sale con `q`). | `systemctl status ssh` | [14 dic](notas/2026-12-14.md#31-configuración-del-servidor) |
+| `ssh usuario@IP` | Abre una sesión remota y cifrada en otro equipo. | `ssh vboxuser@10.0.2.4` | [14 dic](notas/2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) |
+| `sudo grep "Accepted" /var/log/auth.log` | Muestra los inicios de sesión SSH aceptados en el servidor. | `sudo grep "Accepted" /var/log/auth.log` | [14 dic](notas/2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) |
+| `sudo apt install PAQUETE -y` | Instala un paquete sin pedir confirmación. | `sudo apt install nginx -y` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |
+| `curl URL` | Pide una página web y muestra su contenido en la terminal. | `curl http://10.0.2.4` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |
+| `sudo tail /var/log/nginx/access.log` | Muestra las últimas 10 peticiones que recibió nginx. | `sudo tail /var/log/nginx/access.log` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |

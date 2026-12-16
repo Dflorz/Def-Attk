@@ -16,6 +16,15 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 | [`2026-12-12-nmap-st.png`](2026-12-12-nmap-st.png) | [12 dic](../2026-12-12.md#33-análisis-con-wireshark) | `nmap -sT -p 22`: SYN, SYN/ACK, ACK y RST/ACK. | Subida |
 | [`2026-12-12-nmap-ss.png`](2026-12-12-nmap-ss.png) | [12 dic](../2026-12-12.md#33-análisis-con-wireshark) | `sudo nmap -sS -p 22`: SYN, SYN/ACK y RST. | Subida |
 | [`2026-12-12-nmap-syn.png`](2026-12-12-nmap-syn.png) | [12 dic](../2026-12-12.md#33-análisis-con-wireshark) | `nmap -p 1-1000`: SYN a muchos puertos y sus respuestas RST/ACK. | Subida |
+| [`2026-12-14-hash-iso-ubuntu.png`](2026-12-14-hash-iso-ubuntu.png) | [14 dic](../2026-12-14.md) | `Get-FileHash` SHA256 de `ubuntu-26.04.1-live-server-amd64.iso` (solo el hash calculado). | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-hostnamectl.png`](2026-12-14-hostnamectl.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `hostnamectl`: el servidor se llama `srv-ubuntu`. | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-ip-a.png`](2026-12-14-ip-a.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `ip a` en srv-ubuntu: IP de `enp0s3`. | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-ssh-status.png`](2026-12-14-ssh-status.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `systemctl status ssh`: SSH `active (running)`. | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-auth-accepted.png`](2026-12-14-auth-accepted.png) | [14 dic](../2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) | `grep "Accepted" /var/log/auth.log`: el inicio de sesión SSH desde Kali quedó registrado. | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-nginx-status.png`](2026-12-14-nginx-status.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `systemctl status nginx` (la captura muestra `inactive (dead)`; ver C48). | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-ss-puertos.png`](2026-12-14-ss-puertos.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `ss -tuln \| grep -E ':22\|:80'`: solo escucha el 22 (nginx detenido; ver C48). | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-nginx-access-log.png`](2026-12-14-nginx-access-log.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `tail /var/log/nginx/access.log`: peticiones de `curl` y un escaneo de `nmap` con respuestas 200. | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
+| [`2026-12-14-snapshot-srv-ubuntu.png`](2026-12-14-snapshot-srv-ubuntu.png) | [14 dic](../2026-12-14.md#35-snapshot) | Snapshot `base-instalada.` de srv-ubuntu (15/12/2026, 7:14 p. m.). | **Pendiente** ([C47](../../../correcciones/correcciones.md#c47)) |
 
 ## Verificación de la imagen de Kali
 
