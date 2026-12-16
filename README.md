@@ -69,6 +69,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 11 dic | VLAN, NAT, firewall y reglas del lab v1 | [2026-12-11](docs/notas/2026-12-11.md) |
 | 12 dic | Nmap I: estados de los puertos, -sS frente a -sT, -sV y un puerto filtered con iptables (hecha el 13 dic) | [2026-12-12](docs/notas/2026-12-12.md) |
 | 14 dic | SSH y servidor web: srv-ubuntu con SSH y nginx, red NAT temporal con Kali, `auth.log`, `access.log` y `nmap -sV` (hecha el 15 dic) | [2026-12-14](docs/notas/2026-12-14.md) |
+| 15 dic | Seguridad básica de Linux: ufw y llaves SSH (en preparación) | [2026-12-15](docs/notas/2026-12-15.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
