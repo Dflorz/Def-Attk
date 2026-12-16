@@ -58,7 +58,7 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
 | pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
-| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | ____ | ____ | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | ____ | ____ |
+| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | ____ | `CC8A95CD…A117F1D927` | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | Sí | ____ |
 | Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 
 ## Ubuntu Server (`srv-ubuntu`)
@@ -74,8 +74,8 @@ ISO de instalación de Ubuntu Server 26.04.1 LTS (64 bits). Los datos oficiales 
 | Fecha de consulta del hash oficial | 2026-12-15 |
 | SHA256 oficial (releases.ubuntu.com) | cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927 |
 | Fecha de descarga | ____ |
-| SHA256 calculado por mí | ____ |
-| ¿Coinciden? (sí/no) | ____ |
+| SHA256 calculado por mí | CC8A95CDE20F6CED61A322420DE00F10CC3C90CED545DAA46CB9C1A117F1D927 ([captura](notas/evidencias/2026-12-14-hash-iso-ubuntu.png)) |
+| ¿Coinciden? (sí/no) | Sí |
 
 ### Verificar el hash (Windows, PowerShell)
 
