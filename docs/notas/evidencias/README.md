@@ -21,8 +21,8 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 | [`2026-12-14-ip-a.png`](2026-12-14-ip-a.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `ip a` en srv-ubuntu: IP de `enp0s3`. | Subida |
 | [`2026-12-14-ssh-status.png`](2026-12-14-ssh-status.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `systemctl status ssh`: SSH `active (running)`. | Subida |
 | [`2026-12-14-auth-accepted.png`](2026-12-14-auth-accepted.png) | [14 dic](../2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) | `grep "Accepted" /var/log/auth.log`: el inicio de sesión SSH desde Kali quedó registrado. | Subida |
-| [`2026-12-14-nginx-status.png`](2026-12-14-nginx-status.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `systemctl status nginx` (la captura muestra `inactive (dead)`; ver C48). | Subida |
-| [`2026-12-14-ss-puertos.png`](2026-12-14-ss-puertos.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `ss -tuln \| grep -E ':22\|:80'`: solo escucha el 22 (nginx detenido; ver C48). | Subida |
+| [`2026-12-14-nginx-status.png`](2026-12-14-nginx-status.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `systemctl status nginx`: nginx `active (running)` (captura repetida el 16 dic). | Subida |
+| [`2026-12-14-ss-puertos.png`](2026-12-14-ss-puertos.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `ss -tuln \| grep -E ':22\|:80'`: puertos 22 y 80 escuchando (captura repetida el 16 dic). | Subida |
 | [`2026-12-14-nginx-access-log.png`](2026-12-14-nginx-access-log.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `tail /var/log/nginx/access.log`: peticiones de `curl` y un escaneo de `nmap` con respuestas 200. | Subida |
 | [`2026-12-14-snapshot-srv-ubuntu.png`](2026-12-14-snapshot-srv-ubuntu.png) | [14 dic](../2026-12-14.md#35-snapshot) | Snapshot `base-instalada.` de srv-ubuntu (15/12/2026, 7:14 p. m.). | Subida |
 
