@@ -16,6 +16,15 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 | [`2026-12-12-nmap-st.png`](2026-12-12-nmap-st.png) | [12 dic](../2026-12-12.md#33-análisis-con-wireshark) | `nmap -sT -p 22`: SYN, SYN/ACK, ACK y RST/ACK. | Subida |
 | [`2026-12-12-nmap-ss.png`](2026-12-12-nmap-ss.png) | [12 dic](../2026-12-12.md#33-análisis-con-wireshark) | `sudo nmap -sS -p 22`: SYN, SYN/ACK y RST. | Subida |
 | [`2026-12-12-nmap-syn.png`](2026-12-12-nmap-syn.png) | [12 dic](../2026-12-12.md#33-análisis-con-wireshark) | `nmap -p 1-1000`: SYN a muchos puertos y sus respuestas RST/ACK. | Subida |
+| [`2026-12-14-snapshot-srv-ubuntu.png`](2026-12-14-snapshot-srv-ubuntu.png) | [14 dic](../2026-12-14.md) | Snapshot de la VM `srv-ubuntu` en VirtualBox. | Subida |
+| [`2026-12-14-hostnamectl.png`](2026-12-14-hostnamectl.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `hostnamectl`: el servidor se llama `srv-ubuntu`. | Subida |
+| [`2026-12-14-ip-a.png`](2026-12-14-ip-a.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `ip a` en srv-ubuntu: IP de `enp0s3`. | Subida |
+| [`2026-12-14-ssh-status.png`](2026-12-14-ssh-status.png) | [14 dic](../2026-12-14.md#31-configuración-del-servidor) | `systemctl status ssh`: SSH `active (running)`. | Subida |
+| [`2026-12-14-auth-accepted.png`](2026-12-14-auth-accepted.png) | [14 dic](../2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) | `grep "Accepted" /var/log/auth.log`: el inicio de sesión SSH desde Kali quedó registrado. | Subida |
+| [`2026-12-14-nginx-status.png`](2026-12-14-nginx-status.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `systemctl status nginx`: nginx `active (running)`. | Subida |
+| [`2026-12-14-ss-puertos.png`](2026-12-14-ss-puertos.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `ss -tuln \| grep -E ':22\|:80'`: puertos 22 y 80 escuchando. | Subida |
+| [`2026-12-14-nginx-access-log.png`](2026-12-14-nginx-access-log.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `tail /var/log/nginx/access.log`: peticiones de `curl` y `nmap` desde Kali. | Subida |
+| [`2026-12-14-captura-final.png`](2026-12-14-captura-final.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | Última captura de la práctica. | Subida |
 
 ## Verificación de la imagen de Kali
 
