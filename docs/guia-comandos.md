@@ -23,6 +23,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 17. [Servicios y escaneo (Nmap)](#17-servicios-y-escaneo-nmap)
 18. [SSH y servidor web](#18-ssh-y-servidor-web)
 19. [Firewall de Ubuntu (ufw)](#19-firewall-de-ubuntu-ufw)
+20. [Llaves SSH](#20-llaves-ssh)
 
 ---
 
@@ -278,3 +279,21 @@ En srv-ubuntu. Todos los cambios de ufw necesitan `sudo` (sin él sale `ERROR: Y
 | `sudo ufw allow N/tcp` | Permite ese puerto TCP desde cualquier IP (crea también la regla para IPv6). | `sudo ufw allow 80/tcp comment 'Web nginx'` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
 | `sudo ufw enable` | Activa el firewall y lo deja activo al reiniciar. | `sudo ufw enable` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
 | `sudo ufw status numbered` | Muestra si ufw está activo y sus reglas con número (el número sirve para borrarlas). | `sudo ufw status numbered` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw logging on` | Activa el registro de ufw: lo que bloquea queda en `/var/log/ufw.log` como `[UFW BLOCK]`. | `sudo ufw logging on` | [15 dic](notas/2026-12-15.md#32-registro-de-ufw) |
+| `sudo tail -5 /var/log/ufw.log` | Muestra los 5 últimos registros de ufw. | `sudo tail -5 /var/log/ufw.log` | [15 dic](notas/2026-12-15.md#32-registro-de-ufw) |
+
+## 20. Llaves SSH
+
+Las llaves se crean en Kali y la pública se copia a srv-ubuntu.
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `ssh-keygen -t ed25519 -C "comentario"` | Crea un par de llaves (privada `~/.ssh/id_ed25519` y pública `.pub`); pide una passphrase opcional. | `ssh-keygen -t ed25519 -C "kali-atacante lab"` | [15 dic](notas/2026-12-15.md#33-llaves-ssh) |
+| `ls -l ~/.ssh/` | Lista las llaves y sus permisos (la privada debe ser `-rw-------`). | `ls -l ~/.ssh/` | [15 dic](notas/2026-12-15.md#33-llaves-ssh) |
+| `ssh-copy-id usuario@IP` | Copia la llave pública al `~/.ssh/authorized_keys` del servidor (pide la contraseña esa vez). | `ssh-copy-id vboxuser@10.0.2.4` | [15 dic](notas/2026-12-15.md#33-llaves-ssh) |
+| `sudo cp ARCHIVO ARCHIVO.bak` | Hace una copia de seguridad antes de editar un archivo de configuración. | `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+| `sudo nano ARCHIVO` | Abre un archivo en el editor de texto de la terminal, como administrador. | `sudo nano /etc/ssh/sshd_config` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+| `sudo grep -r "TEXTO" CARPETA` | Busca un texto en todos los archivos de una carpeta. | `sudo grep -r "PasswordAuthentication" /etc/ssh/sshd_config.d/` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+| `sudo sshd -t` | Revisa que la configuración de SSH no tenga errores antes de reiniciar (si no dice nada, está bien). | `sudo sshd -t` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+| `sudo systemctl restart SERVICIO` | Reinicia un servicio para que tome la configuración nueva. | `sudo systemctl restart ssh` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+| `ssh -o PubkeyAuthentication=no usuario@IP` | Intenta entrar sin usar la llave, para comprobar que la contraseña ya no sirve. | `ssh -o PubkeyAuthentication=no vboxuser@10.0.2.4` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
