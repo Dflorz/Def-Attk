@@ -22,6 +22,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 16. [Wireshark: filtros de visualización](#16-wireshark-filtros-de-visualización)
 17. [Servicios y escaneo (Nmap)](#17-servicios-y-escaneo-nmap)
 18. [SSH y servidor web](#18-ssh-y-servidor-web)
+19. [Firewall de Ubuntu (ufw)](#19-firewall-de-ubuntu-ufw)
 
 ---
 
@@ -140,7 +141,7 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 ### Top 5 de IP con intentos fallidos ([4 dic](notas/2026-12-04.md))
 
 ```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5  # top 5 de IP con más intentos fallidos
 ```
 
 | Paso | Qué hace | Ejemplo de lo que sale |
@@ -157,22 +158,22 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 ### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
 
 ```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt
-sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt
-cat reporte-anonimo.txt
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt  # guarda el top 5 en un archivo
+sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt  # crea una copia del reporte con las IP ocultas
+cat reporte-anonimo.txt  # muestra el reporte anonimizado
 ```
 
 ### Generar un `auth.log` de práctica ([4 dic](notas/2026-12-04.md))
 
 ```bash
-mkdir -p ~/lab/practica && cd ~/lab/practica
+mkdir -p ~/lab/practica && cd ~/lab/practica  # crea la carpeta de práctica y, si funcionó, entra en ella
 : > auth.log    # vacía el archivo para que el bucle empiece de cero
-for i in $(seq 1 30); do
-  ip="10.10.10.$((RANDOM % 3 + 10))"
-  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
-done
-echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log
-wc -l auth.log
+for i in $(seq 1 30); do  # repite el bloque 30 veces (i = 1 a 30)
+  ip="10.10.10.$((RANDOM % 3 + 10))"  # elige al azar una IP entre .10 y .12
+  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log  # agrega una línea de intento fallido al log
+done  # fin del bucle
+echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log  # agrega un acceso aceptado al final
+wc -l auth.log  # cuenta las líneas del log (deben ser 31)
 ```
 
 > Genera 30 intentos fallidos y 1 acceso `Accepted` (31 líneas). La línea `Accepted` es la que usan `grep -n "Accepted"` y `awk '/Accepted/ …'`.
@@ -263,3 +264,17 @@ En srv-ubuntu y en Kali, dentro de la red NAT temporal `lab-temporal`.
 | `sudo apt install PAQUETE -y` | Instala un paquete sin pedir confirmación. | `sudo apt install nginx -y` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |
 | `curl URL` | Pide una página web y muestra su contenido en la terminal. | `curl http://10.0.2.4` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |
 | `sudo tail /var/log/nginx/access.log` | Muestra las últimas 10 peticiones que recibió nginx. | `sudo tail /var/log/nginx/access.log` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |
+
+## 19. Firewall de Ubuntu (ufw)
+
+En srv-ubuntu. Todos los cambios de ufw necesitan `sudo` (sin él sale `ERROR: You need to be root to run this script`).
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `sudo ufw default deny incoming` | Política por defecto: bloquea todo lo que entra y no tenga una regla `allow`. | `sudo ufw default deny incoming` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw default allow outgoing` | Política por defecto: deja salir todo lo que sale del equipo. | `sudo ufw default allow outgoing` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw allow from IP` | Permite todo lo que llega desde esa IP, a cualquier puerto. | `sudo ufw allow from 10.0.2.4` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw allow from IP to any port N proto tcp` | Permite solo ese puerto TCP y solo desde esa IP; `comment` le pone una descripción a la regla. | `sudo ufw allow from 10.0.2.4 to any port 22 proto tcp comment 'SSH solo desde Kali'` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw allow N/tcp` | Permite ese puerto TCP desde cualquier IP (crea también la regla para IPv6). | `sudo ufw allow 80/tcp comment 'Web nginx'` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw enable` | Activa el firewall y lo deja activo al reiniciar. | `sudo ufw enable` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
+| `sudo ufw status numbered` | Muestra si ufw está activo y sus reglas con número (el número sirve para borrarlas). | `sudo ufw status numbered` | [15 dic](notas/2026-12-15.md#31-firewall-ufw) |
