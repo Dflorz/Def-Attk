@@ -141,7 +141,7 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 ### Top 5 de IP con intentos fallidos ([4 dic](notas/2026-12-04.md))
 
 ```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5  # top 5 de IP con más intentos fallidos
 ```
 
 | Paso | Qué hace | Ejemplo de lo que sale |
@@ -158,22 +158,22 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 ### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
 
 ```bash
-grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt
-sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt
-cat reporte-anonimo.txt
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5 > reporte-top5.txt  # guarda el top 5 en un archivo
+sed -E 's/10\.10\.10\./x.x.x./g' reporte-top5.txt > reporte-anonimo.txt  # crea una copia del reporte con las IP ocultas
+cat reporte-anonimo.txt  # muestra el reporte anonimizado
 ```
 
 ### Generar un `auth.log` de práctica ([4 dic](notas/2026-12-04.md))
 
 ```bash
-mkdir -p ~/lab/practica && cd ~/lab/practica
+mkdir -p ~/lab/practica && cd ~/lab/practica  # crea la carpeta de práctica y, si funcionó, entra en ella
 : > auth.log    # vacía el archivo para que el bucle empiece de cero
-for i in $(seq 1 30); do
-  ip="10.10.10.$((RANDOM % 3 + 10))"
-  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log
-done
-echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log
-wc -l auth.log
+for i in $(seq 1 30); do  # repite el bloque 30 veces (i = 1 a 30)
+  ip="10.10.10.$((RANDOM % 3 + 10))"  # elige al azar una IP entre .10 y .12
+  echo "Dec  4 10:00:$(printf %02d $i) ubuntu sshd[$((1000+i))]: Failed password for root from $ip port $((40000+i)) ssh2" >> auth.log  # agrega una línea de intento fallido al log
+done  # fin del bucle
+echo "Dec  4 11:00:00 ubuntu sshd[2000]: Accepted password for kali from 10.10.10.10 port 50000 ssh2" >> auth.log  # agrega un acceso aceptado al final
+wc -l auth.log  # cuenta las líneas del log (deben ser 31)
 ```
 
 > Genera 30 intentos fallidos y 1 acceso `Accepted` (31 líneas). La línea `Accepted` es la que usan `grep -n "Accepted"` y `awk '/Accepted/ …'`.
