@@ -24,6 +24,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 18. [SSH y servidor web](#18-ssh-y-servidor-web)
 19. [Firewall de Ubuntu (ufw)](#19-firewall-de-ubuntu-ufw)
 20. [Llaves SSH](#20-llaves-ssh)
+21. [Registros (logs)](#21-registros-logs)
 
 ---
 
@@ -155,6 +156,17 @@ grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -5
 | `head -5` | Se queda con las 5 primeras. | el top 5 |
 
 > La columna 11 solo es la IP en este formato de log. En una línea `Failed password for invalid user admin from ...` la IP pasa a la columna 13.
+
+### Top 5 de IP sin depender de la columna ([16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog))
+
+```bash
+sudo grep "Failed password" /var/log/auth.log | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}' | sort | uniq -c | sort -rn | head -5  # top 5 de IP con intentos fallidos en el auth.log real
+```
+
+| Paso | Qué hace |
+|---|---|
+| `for(i=1;i<=NF;i++)` | Recorre todas las palabras de la línea (`NF` = número de palabras). |
+| `if($i=="from") print $(i+1)` | Cuando encuentra la palabra `from`, imprime la siguiente, que es la IP. Así sirve también para las líneas `invalid user`, donde la IP cambia de columna. |
 
 ### Reporte anonimizado ([4 dic](notas/2026-12-04.md))
 
@@ -297,3 +309,18 @@ Las llaves se crean en Kali y la pública se copia a srv-ubuntu.
 | `sudo sshd -t` | Revisa que la configuración de SSH no tenga errores antes de reiniciar (si no dice nada, está bien). | `sudo sshd -t` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
 | `sudo systemctl restart SERVICIO` | Reinicia un servicio para que tome la configuración nueva. | `sudo systemctl restart ssh` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
 | `ssh -o PubkeyAuthentication=no usuario@IP` | Intenta entrar sin usar la llave, para comprobar que la contraseña ya no sirve. | `ssh -o PubkeyAuthentication=no vboxuser@10.0.2.4` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+
+## 21. Registros (logs)
+
+En srv-ubuntu. Leer `/var/log/auth.log` y el journal necesita `sudo`. Las horas salen en UTC.
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `sudo tail -N /var/log/auth.log` | Muestra las N últimas líneas del registro de autenticación (SSH, sudo, sesiones). | `sudo tail -20 /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
+| `sudo grep "Failed password" /var/log/auth.log` | Muestra los intentos de entrar con contraseña incorrecta. | `sudo grep "Failed password" /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
+| `sudo grep -c "sshd.*Failed password" /var/log/auth.log` | Cuenta solo los intentos fallidos de SSH (sin `sshd.*` también cuenta las líneas de `sudo` de tus propias búsquedas). | `sudo grep -c "sshd.*Failed password" /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
+| `sudo grep "invalid user" /var/log/auth.log` | Muestra los intentos con usuarios que no existen en el equipo. | `sudo grep "invalid user" /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
+| `sudo journalctl -u SERVICIO --since "TIEMPO"` | Muestra los registros de un servicio desde ese momento. | `sudo journalctl -u ssh --since "1 hour ago"` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
+| `sudo journalctl -u SERVICIO -f` | Sigue en vivo los registros de un servicio (se sale con Ctrl+C). | `sudo journalctl -u ssh -f` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
+| `sudo journalctl -p err --since today` | Muestra solo los mensajes de error o más graves de hoy. | `sudo journalctl -p err --since today` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
+| `sudo journalctl -k \| grep "UFW BLOCK" \| tail -5` | Mensajes del núcleo (`-k`), filtrados a los bloqueos de ufw, los 5 últimos. | `sudo journalctl -k \| grep "UFW BLOCK" \| tail -5` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
