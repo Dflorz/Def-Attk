@@ -25,6 +25,7 @@ Capturas y salidas de comandos que respaldan lo escrito en las notas. Nombre de 
 | [`2026-12-14-ss-puertos.png`](2026-12-14-ss-puertos.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `ss -tuln \| grep -E ':22\|:80'`: puertos 22 y 80 escuchando (captura repetida el 16 dic). | Subida |
 | [`2026-12-14-nginx-access-log.png`](2026-12-14-nginx-access-log.png) | [14 dic](../2026-12-14.md#34-servidor-web-con-nginx) | `tail /var/log/nginx/access.log`: peticiones de `curl` y un escaneo de `nmap` con respuestas 200. | Subida |
 | [`2026-12-14-snapshot-srv-ubuntu.png`](2026-12-14-snapshot-srv-ubuntu.png) | [14 dic](../2026-12-14.md#35-snapshot) | Snapshot `base-instalada.` de srv-ubuntu (15/12/2026, 7:14 p. m.). | Subida |
+| [`2026-12-15-ufw-status.png`](2026-12-15-ufw-status.png) | [15 dic](../2026-12-15.md#31-firewall-ufw) | Reglas de ufw en srv-ubuntu (`sudo ufw status numbered`): denegar por defecto, SSH desde `10.0.2.4` y web en el 80 (16/12/2026, 4:09 p. m.). | Subida |
 
 ## Verificación de la imagen de Kali
 
