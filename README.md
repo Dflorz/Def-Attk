@@ -51,7 +51,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 | Etapa | Fechas | Avance |
 |---|---|---|
-| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▱▱` 80 % (12 de 15 sesiones) |
+| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▱` 87 % (13 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)) |
 | 2 · Python | 21 dic 2026 a 2 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 
