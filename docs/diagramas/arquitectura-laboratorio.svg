@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1150" viewBox="0 0 1500 1150" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1240" viewBox="0 0 1500 1240" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
 <defs>
 <marker id="a555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
 <marker id="ab85450" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b85450"/></marker>
 <marker id="a6c8ebf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8ebf"/></marker>
 </defs>
-<rect width="1500" height="1150" fill="#ffffff"/>
+<rect width="1500" height="1240" fill="#ffffff"/>
 <text x="750.0" y="41.8" font-size="24" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Def-Attk · Arquitectura del laboratorio de ataque y defensa</text>
 <text x="750.0" y="66.5" font-size="14" text-anchor="middle" fill="#1a1a1a">Red segmentada en VirtualBox · todo se ejecuta solo en máquinas virtuales propias</text>
 <g fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"><ellipse cx="706.0" cy="127.0" rx="56.00000000000001" ry="25.2"/><ellipse cx="794.0" cy="127.0" rx="56.00000000000001" ry="25.2"/><ellipse cx="750.0" cy="114.4" rx="64.0" ry="29.4"/></g><ellipse cx="750.0" cy="123.5" rx="80.0" ry="21.0" fill="#dae8fc"/>
@@ -26,17 +26,19 @@
 <text x="750.0" y="322.5" font-size="12" text-anchor="middle" fill="#1a1a1a">DHCP por segmento · denegar por defecto</text>
 <text x="750.0" y="338.9" font-size="11" text-anchor="middle" fill="#1a1a1a">2 GB RAM · 1 vCPU</text>
 <rect x="960" y="215" width="480" height="170" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.2"/>
-<text x="974" y="250.6" font-size="14" text-anchor="start" font-weight="bold" fill="#1a1a1a">Política del firewall v1.1 (nota del 11 dic)</text>
-<text x="974" y="268.8" font-size="12" text-anchor="start" fill="#1a1a1a">1. Gestión: solo mi PC → interfaz web (443), nunca desde Atacante</text>
-<text x="974" y="286.2" font-size="12" text-anchor="start" fill="#1a1a1a">2. Atacante → Servidores: SSH 22 y HTTP 80, solo en los ejercicios</text>
-<text x="974" y="303.6" font-size="12" text-anchor="start" fill="#1a1a1a">3. Atacante → Vulnerable: FTP 21 (puertos exactos: pendiente)</text>
-<text x="974" y="321.0" font-size="12" text-anchor="start" fill="#1a1a1a">4. Vulnerable → cualquier destino: bloqueado</text>
-<text x="974" y="338.4" font-size="12" text-anchor="start" fill="#1a1a1a">5. Salida a Internet (!RFC1918): HTTP/S · DNS solo al firewall</text>
-<text x="974" y="355.8" font-size="12" text-anchor="start" fill="#1a1a1a">6. Todo lo demás: bloqueado y registrado (log)</text>
+<text x="974" y="244.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1a1a1a">Política del firewall v1.1 (nota del 11 dic)</text>
+<text x="974" y="266.0" font-size="11" text-anchor="start" fill="#1a1a1a">1. Gestión: solo mi PC → interfaz web (443), nunca desde Atacante · activa</text>
+<text x="974" y="282.0" font-size="11" text-anchor="start" fill="#1a1a1a">2. Atacante → Servidores: SSH 22 y HTTP 80 · desactivada por defecto</text>
+<text x="974" y="298.0" font-size="11" text-anchor="start" fill="#1a1a1a">3. Atacante → Vulnerable: FTP 21 (puertos exactos: pendiente) · desactivada por defecto</text>
+<text x="974" y="314.0" font-size="11" text-anchor="start" fill="#1a1a1a">4. Vulnerable → cualquier destino: bloqueado · activa</text>
+<text x="974" y="330.0" font-size="11" text-anchor="start" fill="#1a1a1a">5. Salida a Internet (!RFC1918): HTTP/S · DNS solo al firewall · activa</text>
+<text x="974" y="346.0" font-size="11" text-anchor="start" fill="#1a1a1a">6. Todo lo demás: bloqueado y registrado (log) · activa</text>
+<text x="974" y="366.0" font-size="11" text-anchor="start" font-style="italic" fill="#1a1a1a">Las reglas 2 y 3 se activan solo durante cada ejercicio (mínimo privilegio).</text>
 <rect x="60" y="420" width="420" height="330" rx="6" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
 <text x="270.0" y="445.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Red ATACANTE</text>
 <text x="270.0" y="466.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">10.10.10.0/24</text>
 <text x="270.0" y="484.2" font-size="12" text-anchor="middle" fill="#1a1a1a">Red interna: lab-atacante</text>
+<text x="270.0" y="499.0" font-size="12" text-anchor="middle" fill="#1a1a1a">Gateway .1 · DHCP .100 – .199</text>
 <rect x="110" y="505" width="320" height="200" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
 <text x="270.0" y="575.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Kali Linux</text>
 <text x="270.0" y="595.0" font-size="13" text-anchor="middle" fill="#1a1a1a">10.10.10.10</text>
@@ -47,6 +49,7 @@
 <text x="750.0" y="445.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Red SERVIDORES</text>
 <text x="750.0" y="466.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">10.10.20.0/24</text>
 <text x="750.0" y="484.2" font-size="12" text-anchor="middle" fill="#1a1a1a">Red interna: lab-servidores</text>
+<text x="750.0" y="499.0" font-size="12" text-anchor="middle" fill="#1a1a1a">Gateway .1 · DHCP .100 – .199</text>
 <rect x="590" y="505" width="320" height="200" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
 <text x="750.0" y="557.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Ubuntu Server LTS</text>
 <text x="750.0" y="577.6" font-size="13" text-anchor="middle" fill="#1a1a1a">10.10.20.10</text>
@@ -59,6 +62,7 @@
 <text x="1230.0" y="445.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Red VULNERABLE (aislada)</text>
 <text x="1230.0" y="466.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">10.10.30.0/24</text>
 <text x="1230.0" y="484.2" font-size="12" text-anchor="middle" fill="#1a1a1a">Red interna: lab-vulnerable</text>
+<text x="1230.0" y="499.0" font-size="12" text-anchor="middle" fill="#1a1a1a">Gateway .1 · sin DHCP (solo IP fija)</text>
 <rect x="1070" y="505" width="320" height="200" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
 <text x="1230.0" y="557.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Metasploitable 2 o DVWA</text>
 <text x="1230.0" y="577.6" font-size="13" text-anchor="middle" fill="#1a1a1a">10.10.30.10</text>
@@ -88,11 +92,12 @@
 <text x="1335.0" y="914.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">5 · Verificación</text>
 <text x="1335.0" y="932.4" font-size="12" text-anchor="middle" fill="#1a1a1a">Repetir el ataque</text>
 <text x="1335.0" y="949.8" font-size="12" text-anchor="middle" fill="#1a1a1a">y comprobar que falla</text>
-<rect x="30" y="1030" width="1440" height="100" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.2"/>
+<rect x="30" y="1030" width="1440" height="110" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.2"/>
 <text x="44" y="1057.7" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a">Leyenda y reglas del laboratorio</text>
 <text x="44" y="1075.5" font-size="12" text-anchor="start" fill="#1a1a1a">Línea gris continua: enlace de red  ·  Línea roja discontinua: tráfico de ataque controlado (solo entre VMs propias)</text>
 <text x="44" y="1092.9" font-size="12" text-anchor="start" fill="#1a1a1a">Cada segmento es una «Red interna» distinta de VirtualBox · solo el firewall une los segmentos · ningún adaptador en modo puente</text>
 <text x="44" y="1110.3" font-size="12" text-anchor="start" fill="#1a1a1a">Snapshot de las VMs antes de cada ataque · nunca se ataca nada fuera de estas VMs · IP según docs/direccionamiento.md</text>
+<text x="44" y="1127.7" font-size="12" text-anchor="start" fill="#1a1a1a">IPv6 desactivado en las VMs y en el firewall: la política IPv4 cubre todo el tráfico (una regla 22/tcp (v6) olvidada dejaba SSH abierto a cualquiera)</text>
 <polyline points="750.0,155.0 750.0,215.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#a555555)"/>
 <polyline points="690.0,365.0 690.0,392.0 270.0,392.0 270.0,420.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#a555555)"/>
 <polyline points="750.0,365.0 750.0,420.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#a555555)"/>
@@ -114,4 +119,7 @@
 <rect x="591.8" y="987" width="316.4" height="19" fill="#ffffff"/><text x="750" y="1001" font-size="11" text-anchor="middle" fill="#555555">siguiente escenario / se documenta en el informe</text>
 <polyline points="540.0,290.0 600.0,290.0" fill="none" stroke="#6c8ebf" stroke-width="2" marker-start="url(#a6c8ebf)" marker-end="url(#a6c8ebf)"/>
 <rect x="555.4" y="263" width="29.2" height="19" fill="#ffffff"/><text x="570" y="277" font-size="11" text-anchor="middle" fill="#555555">em4</text>
+<rect x="30" y="1155" width="1440" height="60" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="44" y="1179.0" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a">Estado actual (dic 2026) · aún no es el diseño final</text>
+<text x="44" y="1199.0" font-size="12" text-anchor="start" fill="#1a1a1a">Kali y srv-ubuntu están en la Red NAT temporal «lab-temporal» (10.0.2.0/24, gateway 10.0.2.1, IP por DHCP: pueden cambiar al reiniciar). El firewall, las redes internas y las IP fijas de este diagrama se montan el 4 de enero.</text>
 </svg>
