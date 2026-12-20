@@ -33,6 +33,10 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 | Comando | Para qué sirve | Ejemplo | Nota |
 |---|---|---|---|
 | `git clone` | Descarga una copia del repositorio. | `git clone https://github.com/Dflorz/Def-Attk.git` | [3 dic](notas/2026-12-03.md) |
+| `git status` | Muestra qué archivos cambiaron y cuáles están preparados para el commit. | `git status` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
+| `git add ARCHIVO` | Prepara ese archivo para el próximo commit. | `git add docs/notas/2026-12-18.md` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
+| `git commit -m "mensaje"` | Guarda los cambios preparados con un mensaje descriptivo. | `git commit -m "Nota 18 dic: añadir comandos"` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
+| `git push` | Sube los commits al repositorio de GitHub. | `git push` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
 
 ## 2. Navegación y archivos
 
@@ -274,6 +278,7 @@ En srv-ubuntu y en Kali, dentro de la red NAT temporal `lab-temporal`.
 | `sudo apt update && sudo apt upgrade -y` | Actualiza la lista de paquetes y, si eso funcionó, instala las versiones nuevas sin preguntar. | `sudo apt update && sudo apt upgrade -y` | [14 dic](notas/2026-12-14.md#31-configuración-del-servidor) |
 | `hostnamectl` | Muestra el nombre del equipo y datos del sistema (SO, kernel, si es VM). | `hostnamectl` | [14 dic](notas/2026-12-14.md#31-configuración-del-servidor) |
 | `systemctl status` | Muestra si un servicio está activo, desde cuándo y sus últimos mensajes (se sale con `q`). | `systemctl status ssh` | [14 dic](notas/2026-12-14.md#31-configuración-del-servidor) |
+| `sudo systemctl enable --now SERVICIO` | Arranca el servicio ya (`--now`) y lo deja configurado para que arranque solo en cada reinicio (`enable`). | `sudo systemctl enable --now ssh` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
 | `ssh usuario@IP` | Abre una sesión remota y cifrada en otro equipo. | `ssh vboxuser@10.0.2.4` | [14 dic](notas/2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) |
 | `sudo grep "Accepted" /var/log/auth.log` | Muestra los inicios de sesión SSH aceptados en el servidor. | `sudo grep "Accepted" /var/log/auth.log` | [14 dic](notas/2026-12-14.md#33-iniciar-conexión-ssh-desde-kali) |
 | `sudo apt install PAQUETE -y` | Instala un paquete sin pedir confirmación. | `sudo apt install nginx -y` | [14 dic](notas/2026-12-14.md#34-servidor-web-con-nginx) |
@@ -309,6 +314,7 @@ Las llaves se crean en Kali y la pública se copia a srv-ubuntu.
 | `sudo nano ARCHIVO` | Abre un archivo en el editor de texto de la terminal, como administrador. | `sudo nano /etc/ssh/sshd_config` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
 | `sudo grep -r "TEXTO" CARPETA` | Busca un texto en todos los archivos de una carpeta. | `sudo grep -r "PasswordAuthentication" /etc/ssh/sshd_config.d/` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
 | `sudo sshd -t` | Revisa que la configuración de SSH no tenga errores antes de reiniciar (si no dice nada, está bien). | `sudo sshd -t` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
+| `sudo sshd -T \| grep passwordauthentication` | Muestra la configuración que SSH está usando de verdad (junta `sshd_config` y `sshd_config.d/`); aquí, si acepta contraseñas. | `sudo sshd -T \| grep passwordauthentication` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
 | `sudo systemctl restart SERVICIO` | Reinicia un servicio para que tome la configuración nueva. | `sudo systemctl restart ssh` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
 | `ssh -o PubkeyAuthentication=no usuario@IP` | Intenta entrar sin usar la llave, para comprobar que la contraseña ya no sirve. | `ssh -o PubkeyAuthentication=no vboxuser@10.0.2.4` | [15 dic](notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña) |
 
@@ -319,6 +325,7 @@ En srv-ubuntu. Leer `/var/log/auth.log` y el journal necesita `sudo`. Las horas 
 | Comando | Para qué sirve | Ejemplo | Nota |
 |---|---|---|---|
 | `sudo tail -N /var/log/auth.log` | Muestra las N últimas líneas del registro de autenticación (SSH, sudo, sesiones). | `sudo tail -20 /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
+| `sudo tail -f /var/log/auth.log` | Sigue en vivo el registro de autenticación: muestra cada línea nueva al llegar (se sale con Ctrl+C). | `sudo tail -f /var/log/auth.log` | [18 dic](notas/2026-12-18.md#1-comandos-relevantes) |
 | `sudo grep "Failed password" /var/log/auth.log` | Muestra los intentos de entrar con contraseña incorrecta. | `sudo grep "Failed password" /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
 | `sudo grep -c "sshd.*Failed password" /var/log/auth.log` | Cuenta solo los intentos fallidos de SSH (sin `sshd.*` también cuenta las líneas de `sudo` de tus propias búsquedas). | `sudo grep -c "sshd.*Failed password" /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
 | `sudo grep "invalid user" /var/log/auth.log` | Muestra los intentos con usuarios que no existen en el equipo. | `sudo grep "invalid user" /var/log/auth.log` | [16 dic](notas/2026-12-16.md#31-inicios-de-sesión-sospechosos-con-authlog) |
