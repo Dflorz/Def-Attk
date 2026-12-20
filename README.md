@@ -51,7 +51,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 | Etapa | Fechas | Avance |
 |---|---|---|
-| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▱` 93 % (14 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)) |
+| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▰` 100 % (15 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)) |
 | 2 · Python | 21 dic 2026 a 2 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 
@@ -72,7 +72,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 15 dic | Seguridad básica de Linux: reglas y registro de ufw en srv-ubuntu, llaves SSH ed25519 desde Kali y acceso con contraseña desactivado (hecha el 16 y 17 dic) | [2026-12-15](docs/notas/2026-12-15.md) |
 | 16 dic | Logs: intentos fallidos, usuarios inexistentes y top de IP en auth.log; journalctl por servicio, en vivo, por gravedad y bloqueos de ufw (práctica el 17 dic) | [2026-12-16](docs/notas/2026-12-16.md) |
 | 17 dic | Diagrama de red v1 en draw.io: reglas con estado, gateway y DHCP por segmento, IPv6 desactivado y exportación a PNG y SVG (hecha el 18 dic) | [2026-12-17](docs/notas/2026-12-17.md) |
-| 18 dic | Guía de comandos en limpio (en preparación) | [2026-12-18](docs/notas/2026-12-18.md) |
+| 18 dic | Guía de comandos en limpio: los 10 comandos más usados de la etapa 1 (red, puertos, Nmap, SSH, ufw, systemctl, sshd -T, auth.log, top de IP y Git) (hecha el 19 dic) | [2026-12-18](docs/notas/2026-12-18.md) |
 | 19 dic | Entregable de la etapa 1 y descarga de ISOs: pfSense/OPNsense, Metasploitable 2 o DVWA (en preparación) | [2026-12-19](docs/notas/2026-12-19.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
