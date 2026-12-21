@@ -143,12 +143,12 @@ Mientras Kali tenga NAT puede instalar paquetes; en `lab-atacante` solo tendrá 
 
 | Qué | Comando o paso | Estado |
 |---|---|---|
-| Actualizar Kali | `sudo apt update && sudo apt full-upgrade -y` | _Pendiente_ |
-| Hydra (ataque 1, 12 ene) | `sudo apt install hydra -y` (suele venir en Kali; comprobar con `hydra -h`) | _Pendiente_ |
+| Actualizar Kali | `sudo apt update && sudo apt full-upgrade -y` | Hecho |
+| Hydra (ataque 1, 12 ene) | `sudo apt install hydra -y` (suele venir en Kali; comprobar con `hydra -h`) | Hecho |
 | `ipcalc` | Instalado el 7 dic | Hecho |
 | Wireshark | Ya está (se usó el 10 dic) | Hecho |
-| Nmap (9 ene) | Viene en Kali; comprobar con `nmap --version` | _Pendiente_ |
-| Cambiar la contraseña por defecto | `passwd` (plan del 15 dic) | _Pendiente_ |
-| IP fija 10.10.10.10 | Decidir: `nmcli` dentro de Kali o reserva DHCP (*static mapping*) en pfSense | _Decisión pendiente de Diego_ |
+| Nmap (9 ene) | Viene en Kali; comprobar con `nmap --version` | Hecho |
+| Cambiar la contraseña por defecto | `passwd` | Hecho |
+| IP fija 10.10.10.10 | Decidir: `nmcli` dentro de Kali o reserva DHCP (*static mapping*) en pfSense | Se decide administrar el firewall desde una red aparte |
 | VMs fuera de OneDrive | Están en `C:\VMs\` desde el 9 dic; crear `fw-pfsense` también ahí | Hecho |
 
