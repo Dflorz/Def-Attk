@@ -63,7 +63,7 @@ ISO de instalación de Ubuntu Server 26.04.1 LTS (64 bits). Los datos oficiales 
 | Archivo de hashes oficial | https://releases.ubuntu.com/26.04.1/SHA256SUMS (firma: https://releases.ubuntu.com/26.04.1/SHA256SUMS.gpg) |
 | Fecha de consulta del hash oficial | 2026-12-15 |
 | SHA256 oficial (releases.ubuntu.com) | cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927 |
-| Fecha de descarga | ____ |
+| Fecha de descarga | 14/12/2026 9:28:48 |
 | SHA256 calculado por mí | CC8A95CDE20F6CED61A322420DE00F10CC3C90CED545DAA46CB9C1A117F1D927 ([captura](notas/evidencias/2026-12-14-hash-iso-ubuntu.png)) |
 | ¿Coinciden? (sí/no) | Sí |
 
@@ -97,8 +97,8 @@ PowerShell muestra el hash en mayúsculas y el oficial está en minúsculas; da 
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
 | Firewall (`fw-pfsense`) | ____ | ____ | ____ | 1 NAT (em0, WAN) · 2 red interna `lab-atacante` (em1) · 3 red interna `lab-servidores` (em2) · 4 red interna `lab-vulnerable` (em3) · 5 solo-anfitrión, gestión 192.168.56.2 (em4, se crea con `VBoxManage`) |
-| Kali (`atacante`) | 4 GB | 2  | ____ | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
-| Ubuntu Server (`srv-ubuntu`) | 2 GB | 2 | ____ | Red interna `lab-servidores` (10.10.20.10) |
+| Kali (`atacante`) | 4 GB | 2  |(Capacity del disco base) | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
+| Ubuntu Server (`srv-ubuntu`) | 2 GB | 2 |(Capacity del disco base) | Red interna `lab-servidores` (10.10.20.10) |
 | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | Red interna `lab-vulnerable` (10.10.30.10), nunca NAT ni puente |
 
 
