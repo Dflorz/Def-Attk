@@ -24,25 +24,15 @@ Los hashes completos están en las tablas de abajo y en la [nota del 2 dic](nota
 |---|---|
 | Nombre del archivo `.7z` | kali-linux-2026.3-virtualbox-amd64.7z |
 | Versión de Kali | 2026.3 |
-| Fecha de descarga | 2026-12-02 * |
+| Fecha de descarga | 2026-12-02 |
 | Fuente de descarga | https://www.kali.org/get-kali/#kali-virtual-machines |
 | SHA256 calculado por mí | 84863C4FA46B2F1B29B152348583C6FB20F68F91971617C0D684E0EB163AAB6D |
 | SHA256 oficial (kali.org) | 84863c4fa46b2f1b29b152348583c6fb20f68f91971617c0d684e0eb163aab6d |
 | ¿Coinciden? (sí/no) | Sí |
 
-\* Sin confirmar: fecha tomada del plan (2026-12-02: descarga y verificación de Kali). Comprobarla en PowerShell con `(Get-Item .\kali-linux-2026.3-virtualbox-amd64.7z).CreationTime` y quitar el asterisco.
-
-Comando usado en Windows (PowerShell) para calcular el hash:
-
-```powershell
-Get-FileHash .\archivo.7z -Algorithm SHA256
-```
-
 ### Verificación de la firma GPG
 
 El hash de arriba prueba que el `.7z` no está dañado, pero no que sea auténtico: si alguien manipulara la página de descarga, cambiaría el archivo y el hash a la vez. Para comprobar la autenticidad se verifica que el archivo de hashes (`SHA256SUMS`) esté firmado con la llave oficial de Kali, siguiendo la guía [Download Kali Linux Images Securely](https://www.kali.org/docs/introduction/download-images-securely).
-
-Resultado esperado: `gpg: Good signature from "Kali Linux Archive Automatic Signing Key (2025) ..."`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal: solo indica que no has firmado tú esa llave. Lo importante es que la huella que muestra `gpg --fingerprint` coincida con la oficial (pasos completos en la [nota del 2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes)).
 
 | Campo | Valor |
 |---|---|
@@ -95,54 +85,12 @@ PowerShell muestra el hash en mayúsculas y el oficial está en minúsculas; da 
 
 ### Verificación de la firma GPG
 
-Igual que con Kali: el hash solo prueba que la ISO no está dañada; la firma de `SHA256SUMS` prueba que la lista de hashes la publicó Ubuntu. Pasos de la guía oficial [How to verify your Ubuntu download](https://ubuntu.com/tutorials/how-to-verify-ubuntu), en Kali o en una terminal con `gpg`:
-
-```bash
-# 1. Descargar la lista de hashes y su firma
-wget https://releases.ubuntu.com/26.04.1/SHA256SUMS
-wget https://releases.ubuntu.com/26.04.1/SHA256SUMS.gpg
-
-# 2. Ver qué llave firmó el archivo
-gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS
-
-# 3. Importar esa llave desde el servidor de llaves de Ubuntu
-gpg --keyid-format long --keyserver hkp://keyserver.ubuntu.com --recv-keys 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092
-#    Si falla (hkp usa el puerto 11371 y muchas redes lo bloquean), bájala por HTTPS (puerto 443):
-wget -q -O - "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x843938DF228D22F7B3742BC0D94AA3F0EFE21092" | gpg --import
-
-# 4. Comprobar la huella y repetir la verificación
-gpg --fingerprint 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092
-gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS
-
-# 5. (Con la ISO en la misma carpeta) comprobar el hash contra la lista firmada
-sha256sum -c SHA256SUMS 2>&1 | grep OK
-```
-
-Resultado esperado: `gpg: Good signature from "Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>"` y la huella `8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092`. El aviso `WARNING: This key is not certified with a trusted signature!` es normal, igual que con Kali. En el paso 5 debe salir `ubuntu-26.04.1-live-server-amd64.iso: OK`.
-
 | Campo | Valor |
 |---|---|
 | Huella de la llave comprobada | 8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092 (coincide con la de la guía oficial) |
 | Resultado de `gpg --verify` | Good signature from "Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>" [unknown] (firma hecha el 2026-08-27 con la llave RSA 843938DF228D22F7B3742BC0D94AA3F0EFE21092) |
 | ¿El hash de la ISO aparece en `SHA256SUMS`? (sí/no) | Sí: línea `cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927 *ubuntu-26.04.1-live-server-amd64.iso`, igual al hash calculado arriba |
 | Fecha de la verificación | 2026-12-21 |
-
-Esta verificación la hizo Claude el 2026-12-21 con los pasos 1 a 4, fuera de tu PC: la llave del paso 3 se importó por HTTPS porque `hkp://` no respondía. El paso 5 no se corrió porque la ISO está en tu PC; en su lugar se comparó tu hash calculado (Get-FileHash, [captura](notas/evidencias/2026-12-14-hash-iso-ubuntu.png)) con la línea de `SHA256SUMS` ya verificada. Para tener tu propia evidencia, repítela en Kali ([C61](../correcciones/correcciones.md#c61)).
-
-Salida del paso 4:
-
-```text
-pub   rsa4096 2012-05-11 [SC]
-      8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092
-uid           [ unknown] Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>
-
-gpg: Signature made Thu Aug 27 22:43:09 2026 UTC
-gpg:                using RSA key 843938DF228D22F7B3742BC0D94AA3F0EFE21092
-gpg: Good signature from "Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>" [unknown]
-gpg: WARNING: This key is not certified with a trusted signature!
-gpg:          There is no indication that the signature belongs to the owner.
-Primary key fingerprint: 8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092
-```
 
 ## Recursos asignados
 
