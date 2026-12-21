@@ -97,8 +97,8 @@ PowerShell muestra el hash en mayúsculas y el oficial está en minúsculas; da 
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
 | Firewall (`fw-pfsense`) | ____ | ____ | ____ | 1 NAT (em0, WAN) · 2 red interna `lab-atacante` (em1) · 3 red interna `lab-servidores` (em2) · 4 red interna `lab-vulnerable` (em3) · 5 solo-anfitrión, gestión 192.168.56.2 (em4, se crea con `VBoxManage`) |
-| Kali (`atacante`) | 4 GB | 2  |(Capacity del disco base) | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
-| Ubuntu Server (`srv-ubuntu`) | 2 GB | 2 |(Capacity del disco base) | Red interna `lab-servidores` (10.10.20.10) |
+| Kali (`atacante`) | 4 GB | 2  |80 GB | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
+| Ubuntu Server (`srv-ubuntu`) | 2 GB | 2 | 25 GB | Red interna `lab-servidores` (10.10.20.10) |
 | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | Red interna `lab-vulnerable` (10.10.30.10), nunca NAT ni puente |
 
 
