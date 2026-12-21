@@ -58,7 +58,7 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
 | pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
-| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | ____ | `CC8A95CD…A117F1D927` | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | Sí | ____ |
+| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | ____ | `CC8A95CD…A117F1D927` | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | Sí | Sí, 2026-12-21 ([detalle](#verificación-de-la-firma-gpg-1)) |
 | Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
 
 ## Ubuntu Server (`srv-ubuntu`)
@@ -107,6 +107,8 @@ gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS
 
 # 3. Importar esa llave desde el servidor de llaves de Ubuntu
 gpg --keyid-format long --keyserver hkp://keyserver.ubuntu.com --recv-keys 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092
+#    Si falla (hkp usa el puerto 11371 y muchas redes lo bloquean), bájala por HTTPS (puerto 443):
+wget -q -O - "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x843938DF228D22F7B3742BC0D94AA3F0EFE21092" | gpg --import
 
 # 4. Comprobar la huella y repetir la verificación
 gpg --fingerprint 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092
@@ -120,10 +122,27 @@ Resultado esperado: `gpg: Good signature from "Ubuntu CD Image Automatic Signing
 
 | Campo | Valor |
 |---|---|
-| Huella de la llave comprobada | ____ |
-| Resultado de `gpg --verify` | ____ |
-| ¿El hash de la ISO aparece en `SHA256SUMS`? (sí/no) | ____ |
-| Fecha de la verificación | ____ |
+| Huella de la llave comprobada | 8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092 (coincide con la de la guía oficial) |
+| Resultado de `gpg --verify` | Good signature from "Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>" [unknown] (firma hecha el 2026-08-27 con la llave RSA 843938DF228D22F7B3742BC0D94AA3F0EFE21092) |
+| ¿El hash de la ISO aparece en `SHA256SUMS`? (sí/no) | Sí: línea `cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927 *ubuntu-26.04.1-live-server-amd64.iso`, igual al hash calculado arriba |
+| Fecha de la verificación | 2026-12-21 |
+
+Esta verificación la hizo Claude el 2026-12-21 con los pasos 1 a 4, fuera de tu PC: la llave del paso 3 se importó por HTTPS porque `hkp://` no respondía. El paso 5 no se corrió porque la ISO está en tu PC; en su lugar se comparó tu hash calculado (Get-FileHash, [captura](notas/evidencias/2026-12-14-hash-iso-ubuntu.png)) con la línea de `SHA256SUMS` ya verificada. Para tener tu propia evidencia, repítela en Kali ([C61](../correcciones/correcciones.md#c61)).
+
+Salida del paso 4:
+
+```text
+pub   rsa4096 2012-05-11 [SC]
+      8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092
+uid           [ unknown] Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>
+
+gpg: Signature made Thu Aug 27 22:43:09 2026 UTC
+gpg:                using RSA key 843938DF228D22F7B3742BC0D94AA3F0EFE21092
+gpg: Good signature from "Ubuntu CD Image Automatic Signing Key (2012) <cdimage@ubuntu.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 8439 38DF 228D 22F7 B374  2BC0 D94A A3F0 EFE2 1092
+```
 
 ## Recursos asignados
 

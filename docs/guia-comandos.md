@@ -235,6 +235,9 @@ wc -l auth.log  # cuenta las líneas del log (deben ser 31)
 | `wget -q URL{a,b}` | Descarga varios archivos a la vez usando llaves `{}` de Bash. | `wget -q https://cdimage.kali.org/kali-2026.3/SHA256SUMS{.gpg,}` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
 | `gpg --verify FIRMA ARCHIVO` | Comprueba que un archivo está firmado por la llave importada (`Good signature`). | `gpg --verify SHA256SUMS.gpg SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
 | `grep -i HASH SHA256SUMS` | Comprueba que el hash calculado aparece en el archivo de hashes firmado. | `grep -i 84863c4f... SHA256SUMS` | [2 dic](notas/2026-12-02.md#firma-gpg-del-archivo-de-hashes) |
+| `gpg --keyid-format long --verify FIRMA ARCHIVO` | Igual que `gpg --verify`, pero muestra el ID largo de la llave; sin la llave importada dice `Can't check signature: No public key` y muestra qué llave buscar. | `gpg --keyid-format long --verify SHA256SUMS.gpg SHA256SUMS` | [vms.md](vms.md#verificación-de-la-firma-gpg-1) |
+| `gpg --keyserver SERVIDOR --recv-keys ID` | Importa una llave pública desde un servidor de llaves usando su ID o huella. | `gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys 0x843938DF228D22F7B3742BC0D94AA3F0EFE21092` | [vms.md](vms.md#verificación-de-la-firma-gpg-1) |
+| `sha256sum -c SHA256SUMS 2>&1 \| grep OK` | Calcula el hash de los archivos listados en `SHA256SUMS` que estén en la carpeta y deja solo los que coinciden (`archivo: OK`); `2>&1` junta los errores de los que no están para que `grep` los descarte. | `sha256sum -c SHA256SUMS 2>&1 \| grep OK` | [vms.md](vms.md#verificación-de-la-firma-gpg-1) |
 
 ## 16. Wireshark: filtros de visualización
 
