@@ -268,6 +268,7 @@ Solo contra mis propias VM (en el 12 dic, `127.0.0.1`).
 | `nmap -p` | Escanea solo los puertos indicados (lista, rango o `-p-` para los 65535). | `nmap -p 22,80,8080 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
 | `nmap -sV` | Identifica el programa y la versión detrás de cada puerto abierto. | `nmap -sV -p 22,8080 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
 | `nmap -sS` | Escaneo SYN ("medio abierto"): corta con RST sin completar la conexión. | `sudo nmap -sS -p 22 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
+| `getcap ARCHIVO` | Muestra las capacidades asignadas a un ejecutable (por qué Nmap hace `-sS` sin `sudo` en Kali). | `getcap /usr/lib/nmap/nmap` | [12 dic](notas/2026-12-12.md#32-primeros-escaneos) |
 | `nmap -sT` | Escaneo connect: completa el handshake TCP. No necesita sudo. | `nmap -sT -p 22 127.0.0.1` | [12 dic](notas/2026-12-12.md#3-práctica) |
 | `sudo iptables -A INPUT ... -j DROP` | Agrega una regla que descarta en silencio lo que entra a ese puerto (Nmap lo ve `filtered`). | `sudo iptables -A INPUT -p tcp --dport 8080 -j DROP` | [12 dic](notas/2026-12-12.md#34-puerto-filtered) |
 | `sudo iptables -D INPUT ...` | Borra esa misma regla (se escribe igual, con `-D`). | `sudo iptables -D INPUT -p tcp --dport 8080 -j DROP` | [12 dic](notas/2026-12-12.md#34-puerto-filtered) |
