@@ -28,19 +28,33 @@ Plan de subredes e IPs del laboratorio. Se definió el 9 dic (subnetting II) y e
 ## Notas
 
 - **Prefijo /24 por segmento:** cada red se lee fácil (solo cambia el tercer octeto: 10, 20 y 30) y deja 254 direcciones usables.
-- **Sin solapes:** ninguna red coincide con la NAT de VirtualBox (10.0.2.0/24). Con la red de casa y con la de gestión (192.168.56.0/24)
 
-Dirección IPv4. . . . . . . . . . . . . . : 192.168.1.13
-Máscara de subred . . . . . . . . . . . . : 255.255.255.0
+  > **Analogía:** una subred es una calle y el CIDR dice cuántos números de casa tiene. En `/24` los tres primeros octetos son el nombre de la calle (`10.10.20`) y el último es el número de la casa (de `.1` a `.254`).
+- **Sin solapes:** ninguna red del laboratorio coincide con la NAT de VirtualBox (10.0.2.0/24) ni con la red de casa. La red de casa es 192.168.1.0/24 (comprobada con `ipconfig` el 21 dic):
 
-Red de casa: 192.168.1.0/24 (comprobada con ipconfig el 21 dic). No se solapa con las redes del laboratorio ni con la NAT de VirtualBox.
+  ```text
+  Dirección IPv4. . . . . . . . . . . . . . : 192.168.1.13
+  Máscara de subred . . . . . . . . . . . . : 255.255.255.0
+  ```
+
+  No se solapa con las redes del laboratorio (10.10.10.0/24, 10.10.20.0/24, 10.10.30.0/24), con la de gestión (192.168.56.0/24) ni con la NAT de VirtualBox.
+
+  > **Analogía:** dos redes se solapan cuando dos barrios de la misma ciudad usan los mismos números de casa: el cartero (el router) no sabe a cuál de las dos llevar el paquete.
 
 - **Gateway en .1:** es la interfaz del firewall en cada segmento del lab; todo el tráfico entre redes pasa por él.
+
+  > **Analogía:** el gateway es la portería del conjunto: para ir a otra calle (otra red) siempre se sale por ella, y ahí el firewall decide quién pasa.
 - **IP fija en .10** para las VM principales; **DHCP desde .100**, fuera del gateway y de las IP fijas.
+
+  > **Analogía:** la IP fija es un puesto con nombre en el parqueadero; el DHCP es el portero que le asigna a cada carro que llega un puesto libre de la zona de visitantes (.100 a .199).
 - **Red vulnerable sin DHCP:** la IP de Metasploitable se configura a mano y las reglas del firewall le bloquean toda salida.
 - **IPv6 desactivado** en las VM y en el firewall durante el laboratorio.
 - **Red de gestión (MGMT):** solo el PC anfitrión y el firewall están en ella, así que la interfaz web de pfSense no se puede abrir desde Kali. Es la red que VirtualBox crea por defecto para el adaptador solo-anfitrión: el PC queda en `192.168.56.1` y pfSense se pone a mano en `.2`. El servidor DHCP de VirtualBox para esa red reparte desde `.100` (o desde `.101`, según la versión), así que `.2` no choca; se puede apagar en Archivo → Herramientas → Administrador de red.
+
+  > **Analogía:** la red de gestión es la puerta de servicio del edificio: solo la usa el administrador (tu PC) para entrar al cuarto de máquinas (el firewall), y los inquilinos (las VMs del lab) no tienen llave.
 - **Por qué la gestión es la "LAN" de pfSense:** pfSense pone su regla anti-lockout (acceso a la interfaz web y a SSH, por encima de todas las demás reglas) en la interfaz que se llama **LAN** ([Netgate, Admin Access](https://docs.netgate.com/pfsense/en/latest/config/advanced-admin.html)). Si la LAN fuera `lab-atacante`, Kali podría entrar a administrar el firewall. Por eso, al asignar interfaces en la consola (opción 1, *Assign Interfaces*), em4 va como LAN y em1 a em3 como OPT1 a OPT3, que luego se renombran. Al terminar el asistente, borra en MGMT las reglas por defecto "Default allow LAN to any" (IPv4 e IPv6): solo deben quedar la anti-lockout y la regla 1.
+
+  > **Analogía:** la regla anti-lockout es la llave de repuesto que el cerrajero deja siempre en la portería: aunque cambies todas las cerraduras (reglas), no te quedas por fuera. Por eso importa en qué portería se deja: si fuera la del atacante, él también tendría la llave.
 - **Adaptadores de fw-pfsense en VirtualBox:** 1 = NAT (em0), 2 = lab-atacante (em1), 3 = lab-servidores (em2), 4 = lab-vulnerable (em3), 5 = solo-anfitrión (em4). La interfaz gráfica de VirtualBox solo muestra 4 adaptadores, así que el 5.º se crea con la VM apagada, desde PowerShell:
 
   ```powershell

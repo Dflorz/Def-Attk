@@ -12,6 +12,8 @@
 
 Se descargó la imagen de VM ya hecha para VirtualBox (archivo `.7z`), no la ISO de instalación. El hash corresponde a ese `.7z`.
 
+> **Analogía:** la ISO es la caja de piezas con el manual para armar el mueble tú mismo; la imagen de VM (`.7z`) es el mueble ya armado, solo hay que descomprimirlo y abrirlo en VirtualBox.
+
 ### Resumen de la verificación
 
 | Archivo | SHA256 calculado | SHA256 oficial | Resultado | Firma GPG de `SHA256SUMS` | Evidencia |
@@ -34,6 +36,8 @@ Los hashes completos están en las tablas de abajo y en la [nota del 2 dic](nota
 
 El hash de arriba prueba que el `.7z` no está dañado, pero no que sea auténtico: si alguien manipulara la página de descarga, cambiaría el archivo y el hash a la vez. Para comprobar la autenticidad se verifica que el archivo de hashes (`SHA256SUMS`) esté firmado con la llave oficial de Kali, siguiendo la guía [Download Kali Linux Images Securely](https://www.kali.org/docs/introduction/download-images-securely).
 
+> **Analogía:** el hash SHA256 es la huella dactilar del archivo: si cambia un solo bit, la huella es otra. La firma GPG es el sello de notaría sobre la lista de huellas (`SHA256SUMS`): prueba que esa lista la escribió Kali y no otra persona. La huella de la llave es como el número de cédula del notario: se compara con la publicada oficialmente para saber que el sello es del notario real.
+
 | Campo | Valor |
 |---|---|
 | Huella de la llave comprobada | 827C 8569 F251 8CC6 77FE  CA1A ED65 462E C8D5 E4C5 |
@@ -48,12 +52,16 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
 | pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
-| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | ____ | `CC8A95CD…A117F1D927` | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | Sí | Sí, 2026-12-21 ([detalle](#verificación-de-la-firma-gpg-1)) |
+| Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | 2026-12-14 | `CC8A95CD…A117F1D927` | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | Sí | Sí, 2026-12-21 ([detalle](#verificación-de-la-firma-gpg-1)) |
 | Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+
+> **Corrección (revisión del 21 dic):** la fecha de descarga de Ubuntu estaba vacía (`____`) en esta tabla. Se copió la que anotaste en la [tabla de detalle](#ubuntu-server-srv-ubuntu) (14/12/2026) para que las dos tablas digan lo mismo.
 
 ## Ubuntu Server (`srv-ubuntu`)
 
-ISO de instalación de Ubuntu Server 26.04.1 LTS (64 bits). Los datos oficiales se consultaron el 2026-12-15; lo que queda en `____` lo completa Diego sobre su ISO descargada.
+ISO de instalación de Ubuntu Server 26.04.1 LTS (64 bits). Los datos oficiales se consultaron el 2026-12-15 y los de la ISO descargada los completó Diego.
+
+> **Corrección (revisión del 21 dic):** antes decía "lo que queda en `____` lo completa Diego sobre su ISO descargada". Ya no queda ningún campo vacío en esta sección, así que la frase dejó de ser cierta.
 
 | Campo | Valor |
 |---|---|
@@ -97,12 +105,15 @@ PowerShell muestra el hash en mayúsculas y el oficial está en minúsculas; da 
 | VM | RAM | vCPU | Disco | Adaptadores de red (tipo / red interna) |
 |---|---|---|---|---|
 | Firewall (`fw-pfsense`) | ____ | ____ | ____ | 1 NAT (em0, WAN) · 2 red interna `lab-atacante` (em1) · 3 red interna `lab-servidores` (em2) · 4 red interna `lab-vulnerable` (em3) · 5 solo-anfitrión, gestión 192.168.56.2 (em4, se crea con `VBoxManage`) |
-| Kali (`atacante`) | 4 GB | 2  |80 GB | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
+| Kali (`atacante`) | 4 GB | 2 | 80 GB | Ahora: NAT (IP 10.0.2.15, gateway 10.0.2.2). Desde el 9 ene: red interna `lab-atacante` (10.10.10.10) |
 | Ubuntu Server (`srv-ubuntu`) | 2 GB | 2 | 25 GB | Red interna `lab-servidores` (10.10.20.10) |
 | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | Red interna `lab-vulnerable` (10.10.30.10), nunca NAT ni puente |
 
-
 Las IP y los adaptadores salen del [plan de direccionamiento](direccionamiento.md). El 5.º adaptador del firewall no aparece en la interfaz gráfica de VirtualBox: se crea con la VM apagada con `VBoxManage modifyvm fw-pfsense --nic5 hostonly --hostonlyadapter5 "VirtualBox Host-Only Ethernet Adapter"` (detalle en `direccionamiento.md`).
+
+> **Analogía:** una vCPU es un cajero que le prestas a la VM de los que tiene tu PC: con 2 vCPU atiende dos filas a la vez, pero esos cajeros se comparten con el anfitrión y con las demás VMs.
+
+> **Analogía:** los tipos de adaptador son formas de conectar una casa a la calle. **NAT** es salir por la portería del edificio (VirtualBox): sales a Internet, pero desde fuera nadie te ve. **Red interna** es un pasillo privado entre apartamentos: solo se ven las VMs conectadas al mismo nombre de red y el PC anfitrión no entra. **Solo-anfitrión** es un intercomunicador entre la VM y el PC: se hablan entre ellos, pero no salen a Internet.
 
 ## Antes de pasar Kali a la red interna (9 ene)
 
