@@ -28,7 +28,13 @@ Plan de subredes e IPs del laboratorio. Se definió el 9 dic (subnetting II) y e
 ## Notas
 
 - **Prefijo /24 por segmento:** cada red se lee fácil (solo cambia el tercer octeto: 10, 20 y 30) y deja 254 direcciones usables.
-- **Sin solapes:** ninguna red coincide con la NAT de VirtualBox (10.0.2.0/24). Con la red de casa y con la de gestión (192.168.56.0/24) _pendiente de Diego: anotar la red de casa con `ipconfig` y comprobar que no es 192.168.56.0/24 ni una 10.10.x.0/24_.
+- **Sin solapes:** ninguna red coincide con la NAT de VirtualBox (10.0.2.0/24). Con la red de casa y con la de gestión (192.168.56.0/24)
+
+Dirección IPv4. . . . . . . . . . . . . . : 192.168.1.13
+Máscara de subred . . . . . . . . . . . . : 255.255.255.0
+
+Red de casa: 192.168.1.0/24 (comprobada con ipconfig el 21 dic). No se solapa con las redes del laboratorio ni con la NAT de VirtualBox.
+
 - **Gateway en .1:** es la interfaz del firewall en cada segmento del lab; todo el tráfico entre redes pasa por él.
 - **IP fija en .10** para las VM principales; **DHCP desde .100**, fuera del gateway y de las IP fijas.
 - **Red vulnerable sin DHCP:** la IP de Metasploitable se configura a mano y las reglas del firewall le bloquean toda salida.
