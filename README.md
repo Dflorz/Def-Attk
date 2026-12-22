@@ -9,7 +9,7 @@ ataque → detección → mitigación</p>
   <img src="https://img.shields.io/badge/Firewall-pfSense%20%7C%20OPNsense-212121?style=flat-square&logo=pfsense&logoColor=white" alt="pfSense u OPNsense">
   <img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/Licencia-MIT-green?style=flat-square" alt="Licencia MIT">
-  <img src="https://img.shields.io/badge/Estado-Etapa_1_en_curso-orange?style=flat-square" alt="Estado: etapa 1 en curso">
+  <img src="https://img.shields.io/badge/Estado-Etapa_1_en_cierre-yellow?style=flat-square" alt="Estado: etapa 1 en cierre">
 </p>
 
 <p align="center">
@@ -28,6 +28,7 @@ Laboratorio personal de ciberseguridad para practicar el ciclo completo **ataque
 - [Acerca del proyecto](#acerca-del-proyecto)
 - [Objetivo](#objetivo)
 - [Progreso](#progreso)
+- [Resumen de la etapa 1](#resumen-de-la-etapa-1)
 - [Notas de sesión](#notas-de-sesión)
 - [Arquitectura prevista](#arquitectura-prevista)
 - [Requisitos](#requisitos)
@@ -51,9 +52,17 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 
 | Etapa | Fechas | Avance |
 |---|---|---|
-| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▰` 100 % (15 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)) |
+| 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▰` 100 % (15 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)); falta descargar y verificar las imágenes de enero |
 | 2 · Python | 21 dic 2026 a 2 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
+
+## Resumen de la etapa 1
+
+- **Qué quedó montado:** Kali (`atacante`) y Ubuntu Server (`srv-ubuntu`) en VirtualBox, en la Red NAT temporal `lab-temporal`. En srv-ubuntu, SSH con llaves ed25519, nginx y ufw con denegación por defecto.
+- **Qué practiqué:** Linux y Bash, redes y subnetting, Wireshark, Nmap y lectura de registros (`auth.log`, `journalctl`, `ufw.log`, `access.log`).
+- **Qué quedó diseñado para enero:** firewall con tres segmentos internos y una red de gestión ([diagrama v1](docs/diagramas/arquitectura-laboratorio.png), [direccionamiento](docs/direccionamiento.md)).
+
+Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.md).
 
 ## Notas de sesión
 
@@ -73,7 +82,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | 16 dic | Logs: intentos fallidos, usuarios inexistentes y top de IP en auth.log; journalctl por servicio, en vivo, por gravedad y bloqueos de ufw (práctica el 17 dic) | [2026-12-16](docs/notas/2026-12-16.md) |
 | 17 dic | Diagrama de red v1 en draw.io: reglas con estado, gateway y DHCP por segmento, IPv6 desactivado y exportación a PNG y SVG (hecha el 18 dic) | [2026-12-17](docs/notas/2026-12-17.md) |
 | 18 dic | Guía de comandos en limpio: los 10 comandos más usados de la etapa 1 (red, puertos, Nmap, SSH, ufw, systemctl, sshd -T, auth.log, top de IP y Git) (hecha el 19 dic) | [2026-12-18](docs/notas/2026-12-18.md) |
-| 19 dic | Entregable de la etapa 1 y descarga de ISOs: pfSense/OPNsense, Metasploitable 2 o DVWA (en preparación) | [2026-12-19](docs/notas/2026-12-19.md) |
+| 19 dic | Entregable de la etapa 1: revisión del repositorio y de seguridad, README y descargas para enero (hecha el 22 dic; en preparación, faltan las descargas y el cierre) | [2026-12-19](docs/notas/2026-12-19.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
@@ -83,7 +92,7 @@ En las notas, lo que escribo yo va como texto normal. Las correcciones que hace 
 
 ## Arquitectura prevista
 
-El diagrama completo está arriba; su fuente editable es [`docs/diagramas/arquitectura-laboratorio.drawio`](docs/diagramas/).
+El [diagrama completo (v1)](docs/diagramas/arquitectura-laboratorio.png) está arriba y sus cambios se explican en la [nota del 17 dic](docs/notas/2026-12-17.md); su fuente editable es [`docs/diagramas/arquitectura-laboratorio.drawio`](docs/diagramas/).
 
 | Máquina | Rol | Red | Servicios |
 |---|---|---|---|
