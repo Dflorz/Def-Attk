@@ -38,9 +38,8 @@ Durante la etapa 1 monté dos VM en VirtualBox 7.2.8, conectadas por la Red NAT 
 | `srv-ubuntu` | Ubuntu Server 26.04.1, servidor a defender | Red NAT `lab-temporal` | `10.0.2.4` (DHCP) | SSH (22) solo desde Kali, nginx (80) para todos, ufw con `default deny incoming` |
 
 - **Reglas de ufw buscadas:** `22/tcp ALLOW IN 10.0.2.15` y `80/tcp ALLOW IN Anywhere`; el resto entra bloqueado y queda en `ufw.log`.
-  **⚠️ CORREGIR ([C50](../correcciones/correcciones.md#c50), [C53](../correcciones/correcciones.md#c53)):** la captura de la nota 15 dic muestra la regla con `10.0.2.4` y una regla `Anywhere ALLOW IN 10.0.2.4`; falta la salida actual de `sudo ufw status numbered` que confirme las reglas de arriba.
-- **Acceso con contraseña:** desactivado el 17 dic según la nota 15 dic.
-  **⚠️ CORREGIR ([C54](../correcciones/correcciones.md#c54)):** `auth.log` registra entradas `Accepted password` desde Kali después de configurar las llaves; el estado real depende de la salida de `sudo sshd -T`.
+  **⚠️ CORREGIR ([C50](../correcciones/correcciones.md#c50), [C53](../correcciones/correcciones.md#c53)):** falta en la nota 15 dic, como texto, la salida actual de `sudo ufw status numbered` que confirme las reglas de arriba.
+- **Acceso con contraseña:** se desactivó el 17 dic con `/etc/ssh/sshd_config.d/99-endurecimiento.conf` y se reactivó a propósito el 18 dic, borrando ese archivo, para generar intentos con contraseña en la sesión de logs y en el ataque del 12 ene ([nota 15 dic §3.4](../docs/notas/2026-12-15.md#34-desactivar-el-acceso-con-contraseña)).
 
 **Diseño final (desde el 4 ene),** según [`docs/direccionamiento.md`](../docs/direccionamiento.md) y la [nota 17 dic](../docs/notas/2026-12-17.md#11-cambios-de-la-v1-frente-al-diagrama-anterior): un firewall pfSense con tres segmentos internos `/24` (Atacante `10.10.10.0/24`, Servidores `10.10.20.0/24`, Vulnerable `10.10.30.0/24`, gateway `.1`, VM fijas en `.10`) y una red de gestión `192.168.56.0/24`. Política de denegar por defecto, con las reglas de ataque (Atacante → Servidores 22 y 80; Atacante → Vulnerable 21) desactivadas salvo durante cada ejercicio, e IPv6 desactivado.
 
@@ -71,8 +70,8 @@ Detalle en [`docs/vms.md`](../docs/vms.md).
 
 Todos están, con su código, en [`correcciones/correcciones.md`](../correcciones/correcciones.md).
 
-- **Seguridad de las VM:** cambiar las contraseñas por defecto de Kali y srv-ubuntu ([C07](../correcciones/correcciones.md#c07)); confirmar las reglas de ufw ([C50](../correcciones/correcciones.md#c50), [C53](../correcciones/correcciones.md#c53)) y el estado del acceso con contraseña ([C54](../correcciones/correcciones.md#c54)); snapshot del estado endurecido antes de restaurar `base-instalada.` para el escenario 1 ([C57](../correcciones/correcciones.md#c57)); relojes de las VM ([C58](../correcciones/correcciones.md#c58)); la llave de Kali no tiene passphrase.
-- **Notas:** nota 14 dic ([C43](../correcciones/correcciones.md#c43), [C44](../correcciones/correcciones.md#c44), [C49](../correcciones/correcciones.md#c49)); nota 15 dic ([C52](../correcciones/correcciones.md#c52), [C56](../correcciones/correcciones.md#c56)); nota 16 dic ([C55](../correcciones/correcciones.md#c55), [C59](../correcciones/correcciones.md#c59)); nota 17 dic (secciones 2 a 6 por llenar).
+- **Seguridad de las VM:** cambiar la contraseña `changeme` de srv-ubuntu si se restaura `base-instalada.`; confirmar las reglas de ufw ([C50](../correcciones/correcciones.md#c50), [C53](../correcciones/correcciones.md#c53)); snapshot del estado endurecido antes de restaurar `base-instalada.` para el escenario 1 ([C57](../correcciones/correcciones.md#c57)); la llave de Kali no tiene passphrase.
+- **Notas:** nota 14 dic ([C49](../correcciones/correcciones.md#c49)); nota 16 dic ([C55](../correcciones/correcciones.md#c55), [C59](../correcciones/correcciones.md#c59)); nota 17 dic (secciones 2 a 6 por llenar).
 - **Firewall (enero):** decisiones del diseño ([C18](../correcciones/correcciones.md#c18)), IP fija de Kali ([C19](../correcciones/correcciones.md#c19)) y NTP ([C41](../correcciones/correcciones.md#c41)).
 - **Repositorio:** correo privado en los commits ([C20](../correcciones/correcciones.md#c20)) y ramas viejas ([C21](../correcciones/correcciones.md#c21)).
 - **ISOs:** firma GPG de Ubuntu y descarga y verificación de pfSense/OPNsense y de la máquina vulnerable.
