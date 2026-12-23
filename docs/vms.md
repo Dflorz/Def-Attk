@@ -51,9 +51,9 @@ Para cada ISO, verifica también la firma GPG del archivo de hashes, como con Ka
 
 | VM | Rol | Imagen / archivo | Versión | Fecha de descarga | SHA256 calculado | SHA256 oficial | ¿Coinciden? | Firma GPG verificada |
 |---|---|---|---|---|---|---|---|---|
-| pfSense u OPNsense | Firewall (`fw-pfsense`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| OPNsense (elegido el 22 dic) | Firewall (`fw-pfsense`) | `OPNsense-26.7-dvd-amd64.iso.bz2` | 26.7 | Pendiente: se descargó la imagen `vga` ([C62](../correcciones/correcciones.md#c62)) | Pendiente | `95cafedda6d5b22ce832e249dc2309110fbee19f813ad78cf28bb3d387186bfb` | Pendiente | Pendiente |
 | Ubuntu Server LTS | Servidor a defender (`srv-ubuntu`) | `ubuntu-26.04.1-live-server-amd64.iso` | 26.04.1 LTS | 2026-12-14 | `CC8A95CD…A117F1D927` | `cc8a95cd…a117f1d927` ([detalle](#ubuntu-server-srv-ubuntu)) | Sí | Sí, 2026-12-21 ([detalle](#verificación-de-la-firma-gpg-1)) |
-| Metasploitable 2 o DVWA | Máquina vulnerable (`vuln-meta2`) | ____ | ____ | ____ | ____ | ____ | ____ | ____ |
+| Metasploitable 2 | Máquina vulnerable (`vuln-meta2`) | `metasploitable-linux-2.0.0.zip` | 2.0.0 | 2026-12-20 | `2AE8788E95273EEE87BD379A250D86EC52F286FA7FE84773A3A8F6524085A1FF` | `2ae8788e95273eee87bd379a250d86ec52f286fa7fe84773a3a8f6524085a1ff` ([nota 19 dic](notas/2026-12-19.md#4-descargas-para-enero)) | Sí | Pendiente |
 
 > **Corrección (revisión del 21 dic):** la fecha de descarga de Ubuntu estaba vacía (`____`) en esta tabla. Se copió la que anotaste en la [tabla de detalle](#ubuntu-server-srv-ubuntu) (14/12/2026) para que las dos tablas digan lo mismo.
 
