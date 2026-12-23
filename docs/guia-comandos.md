@@ -25,6 +25,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 19. [Firewall de Ubuntu (ufw)](#19-firewall-de-ubuntu-ufw)
 20. [Llaves SSH](#20-llaves-ssh)
 21. [Registros (logs)](#21-registros-logs)
+22. [Python](#22-python)
 
 ---
 
@@ -340,3 +341,10 @@ En srv-ubuntu. Leer `/var/log/auth.log` y el journal necesita `sudo`. Las horas 
 | `sudo journalctl -u SERVICIO -f` | Sigue en vivo los registros de un servicio (se sale con Ctrl+C). | `sudo journalctl -u ssh -f` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
 | `sudo journalctl -p err --since today` | Muestra solo los mensajes de error o más graves de hoy. | `sudo journalctl -p err --since today` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
 | `sudo journalctl -k \| grep "UFW BLOCK" \| tail -5` | Mensajes del núcleo (`-k`), filtrados a los bloqueos de ufw, los 5 últimos. | `sudo journalctl -k \| grep "UFW BLOCK" \| tail -5` | [16 dic](notas/2026-12-16.md#32-consultas-con-journalctl) |
+
+## 22. Python
+
+| Comando | Para qué sirve | Ejemplo | Nota |
+|---|---|---|---|
+| `python3 --version` | Muestra la versión de Python instalada. | `python3 --version` | [21 dic](notas/2026-12-21.md#1-preparación) |
+| `python3 ARCHIVO.py` | Ejecuta un script de Python. | `python3 scripts/practica_variables.py` | [21 dic](notas/2026-12-21.md#2-variables-y-tipos) |
