@@ -56,6 +56,7 @@ Comandos usados en el laboratorio, sacados de las notas de sesión (`docs/notas/
 | `head -n` | Muestra las primeras n líneas. | `head -5` | [4 dic](notas/2026-12-04.md) |
 | `wc -l` | Cuenta líneas. | `wc -l auth.log` | [4 dic](notas/2026-12-04.md) |
 | `&&` | Ejecuta el segundo comando solo si el primero funcionó. | `mkdir -p ~/lab/practica && cd ~/lab/practica` | [4 dic](notas/2026-12-04.md) |
+| `find CARPETA -name "PATRÓN" -not -path "RUTA"` | Busca archivos por nombre en una carpeta y sus subcarpetas, sin contar los de la ruta excluida. | `find . -name "*.pcapng" -not -path "./.git/*"` | [19 dic](notas/2026-12-19.md#21-comandos-de-búsqueda) |
 
 ## 3. Permisos y usuarios
 
@@ -108,6 +109,8 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 | `grep -v` | Muestra lo que **no** contiene el texto. | `grep -v "Failed" auth.log` | [4 dic](notas/2026-12-04.md) |
 | `grep -n` | Muestra el número de línea. | `grep -n "Accepted" auth.log` | [4 dic](notas/2026-12-04.md) |
 | `grep -E` | Usa expresiones regulares extendidas (p. ej. varias palabras con `\|`). | `grep -E "Failed\|Accepted" auth.log` | [4 dic](notas/2026-12-04.md) |
+| `grep -rnE "PATRÓN" --exclude-dir=CARPETA .` | Busca un patrón en todo el repositorio, con archivo y número de línea, sin entrar en la carpeta indicada. | `grep -rnE "192\.168\.[0-9]+\.[0-9]+" --exclude-dir=.git .` | [19 dic](notas/2026-12-19.md#21-comandos-de-búsqueda) |
+| `grep -rl "TEXTO" CARPETA` | Busca en todos los archivos de una carpeta y muestra solo los nombres de los que contienen el texto. | `grep -rl "BEGIN OPENSSH PRIVATE KEY" --exclude-dir=.git .` | [19 dic](notas/2026-12-19.md#21-comandos-de-búsqueda) |
 
 ## 8. awk: tomar columnas
 

@@ -63,8 +63,8 @@ Detalle en [`docs/vms.md`](../docs/vms.md).
 |---|---|---|
 | `kali-linux-2026.3-virtualbox-amd64.7z` | Coincide con el oficial (2 dic) | `Good signature` (7 dic) |
 | `ubuntu-26.04.1-live-server-amd64.iso` | Coincide con el oficial | Pendiente |
-| pfSense u OPNsense | Pendiente (descarga del 19 dic) | Pendiente |
-| Metasploitable 2 o DVWA | Pendiente (descarga del 19 dic) | Pendiente |
+| `OPNsense-26.7-dvd-amd64.iso.bz2` | Pendiente: se descargó la imagen `vga` ([C62](../correcciones/correcciones.md#c62)) | Pendiente |
+| `metasploitable-linux-2.0.0.zip` | Coincide con el oficial (descargada el 20 dic) | Pendiente |
 
 ## Pendientes para la etapa 2
 
@@ -74,4 +74,4 @@ Todos están, con su código, en [`correcciones/correcciones.md`](../correccione
 - **Notas:** nota 14 dic ([C49](../correcciones/correcciones.md#c49)); nota 16 dic ([C55](../correcciones/correcciones.md#c55), [C59](../correcciones/correcciones.md#c59)); nota 17 dic (secciones 2 a 6 por llenar).
 - **Firewall (enero):** decisiones del diseño ([C18](../correcciones/correcciones.md#c18)), IP fija de Kali ([C19](../correcciones/correcciones.md#c19)) y NTP ([C41](../correcciones/correcciones.md#c41)).
 - **Repositorio:** correo privado en los commits ([C20](../correcciones/correcciones.md#c20)) y ramas viejas ([C21](../correcciones/correcciones.md#c21)).
-- **ISOs:** firma GPG de Ubuntu y descarga y verificación de pfSense/OPNsense y de la máquina vulnerable.
+- **ISOs:** firma GPG de Ubuntu y descarga y verificación de la ISO `dvd` de OPNsense ([C62](../correcciones/correcciones.md#c62)).
