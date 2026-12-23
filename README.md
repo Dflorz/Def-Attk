@@ -83,6 +83,7 @@ Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.m
 | 17 dic | Diagrama de red v1 en draw.io: reglas con estado, gateway y DHCP por segmento, IPv6 desactivado y exportación a PNG y SVG (hecha el 18 dic) | [2026-12-17](docs/notas/2026-12-17.md) |
 | 18 dic | Guía de comandos en limpio: los 10 comandos más usados de la etapa 1 (red, puertos, Nmap, SSH, ufw, systemctl, sshd -T, auth.log, top de IP y Git) (hecha el 19 dic) | [2026-12-18](docs/notas/2026-12-18.md) |
 | 19 dic | Entregable de la etapa 1: revisión del repositorio y de seguridad, README, descargas para enero y cierre con los hallazgos más útiles (hecha el 22 dic; falta la ISO de OPNsense) | [2026-12-19](docs/notas/2026-12-19.md) |
+| 21 dic | Python I: variables y condicionales (en preparación) | [2026-12-21](docs/notas/2026-12-21.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
