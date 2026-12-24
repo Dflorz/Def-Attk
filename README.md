@@ -84,6 +84,7 @@ Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.m
 | 18 dic | Guía de comandos en limpio: los 10 comandos más usados de la etapa 1 (red, puertos, Nmap, SSH, ufw, systemctl, sshd -T, auth.log, top de IP y Git) (hecha el 19 dic) | [2026-12-18](docs/notas/2026-12-18.md) |
 | 19 dic | Entregable de la etapa 1: revisión del repositorio y de seguridad, README, descargas para enero y cierre con los hallazgos más útiles (hecha el 22 dic; falta la ISO de OPNsense) | [2026-12-19](docs/notas/2026-12-19.md) |
 | 21 dic | Python I: variables, tipos y condicionales; clasificador de puertos con el estado de Nmap y lectura de errores (`NameError`, `ValueError`) | [2026-12-21](docs/notas/2026-12-21.md) |
+| 22 dic | Python II: bucles, listas y diccionarios (en preparación) | [2026-12-22](docs/notas/2026-12-22.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
