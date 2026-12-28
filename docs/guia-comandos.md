@@ -146,6 +146,7 @@ Valores octales: `r` = 4, `w` = 2, `x` = 1. Cada dígito es la suma para usuario
 | `$((...))` | Hace una operación aritmética. | `$((40000+i))` | [4 dic](notas/2026-12-04.md) |
 | `$RANDOM` | Número aleatorio; con `%` se limita el rango. | `$((RANDOM % 3 + 10))` | [4 dic](notas/2026-12-04.md) |
 | `printf` | Da formato a un texto o número. | `printf %02d $i` | [4 dic](notas/2026-12-04.md) |
+| `printf "...\n" > ARCHIVO` | Crea un archivo de varias líneas; cada `\n` es un salto de línea. | `printf "10.10.20.10 22 open\n10.10.20.10 80 open\n" > escaneo_ejemplo.txt` | [23 dic](notas/2026-12-23.md#2-archivos) |
 
 ## 12. Combinaciones usadas
 

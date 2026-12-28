@@ -53,7 +53,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | Etapa | Fechas | Avance |
 |---|---|---|
 | 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▰` 100 % (15 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)); falta descargar la ISO `dvd` de OPNsense ([C62](correcciones/correcciones.md#c62)); Metasploitable 2 ya está verificada |
-| 2 · Python | 21 dic 2026 a 2 ene 2027 | `▰▰▰▱▱▱▱▱▱▱` 25 % (2 de 8 sesiones) |
+| 2 · Python | 21 dic 2026 a 2 ene 2027 | `▰▰▰▰▱▱▱▱▱▱` 38 % (3 de 8 sesiones) |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 
 ## Resumen de la etapa 1
@@ -85,7 +85,7 @@ Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.m
 | 19 dic | Entregable de la etapa 1: revisión del repositorio y de seguridad, README, descargas para enero y cierre con los hallazgos más útiles (hecha el 22 dic; falta la ISO de OPNsense) | [2026-12-19](docs/notas/2026-12-19.md) |
 | 21 dic | Python I: variables, tipos y condicionales; clasificador de puertos con el estado de Nmap y lectura de errores (`NameError`, `ValueError`) | [2026-12-21](docs/notas/2026-12-21.md) |
 | 22 dic | Python II: listas (índices, slicing y métodos), bucles `for`, diccionarios con `.get()` y resumen de un escaneo por estado (hecha el 24 dic) | [2026-12-22](docs/notas/2026-12-22.md) |
-| 23 dic | Python III: funciones y archivos (en preparación) | [2026-12-23](docs/notas/2026-12-23.md) |
+| 23 dic | Python III: funciones (`def`, `return`), lectura y escritura de archivos con `with open()`, `split()` y filtro de puertos abiertos (hecha el 27 dic) | [2026-12-23](docs/notas/2026-12-23.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
