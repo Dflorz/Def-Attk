@@ -53,7 +53,7 @@ Es un proyecto de vacaciones que desarrollo como estudiante de ingeniería en ci
 | Etapa | Fechas | Avance |
 |---|---|---|
 | 1 · Redes y Linux | 2 a 19 dic 2026 | `▰▰▰▰▰▰▰▰▰▰` 100 % (15 de 15 sesiones, con el [entregable](etapa1-redes-linux/entregable.md)); falta descargar la ISO `dvd` de OPNsense ([C62](correcciones/correcciones.md#c62)); Metasploitable 2 ya está verificada |
-| 2 · Python | 21 dic 2026 a 2 ene 2027 | `▰▰▰▰▱▱▱▱▱▱` 38 % (3 de 8 sesiones) |
+| 2 · Python | 21 dic 2026 a 2 ene 2027 | `▰▰▰▰▰▱▱▱▱▱` 50 % (4 de 8 sesiones) |
 | 3 · Laboratorio | 4 a 16 ene 2027 | `▱▱▱▱▱▱▱▱▱▱` 0 % |
 
 ## Resumen de la etapa 1
@@ -86,7 +86,7 @@ Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.m
 | 21 dic | Python I: variables, tipos y condicionales; clasificador de puertos con el estado de Nmap y lectura de errores (`NameError`, `ValueError`) | [2026-12-21](docs/notas/2026-12-21.md) |
 | 22 dic | Python II: listas (índices, slicing y métodos), bucles `for`, diccionarios con `.get()` y resumen de un escaneo por estado (hecha el 24 dic) | [2026-12-22](docs/notas/2026-12-22.md) |
 | 23 dic | Python III: funciones (`def`, `return`), lectura y escritura de archivos con `with open()`, `split()` y filtro de puertos abiertos (hecha el 27 dic) | [2026-12-23](docs/notas/2026-12-23.md) |
-| 26 dic | Python IV: módulo `socket` (en preparación) | [2026-12-26](docs/notas/2026-12-26.md) |
+| 26 dic | Python IV: módulo `socket`, prueba de puertos con `connect_ex()` y `settimeout()`, banner de SSH y función `puerto_abierto` (hecha el 28 dic) | [2026-12-26](docs/notas/2026-12-26.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
