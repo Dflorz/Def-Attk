@@ -86,6 +86,7 @@ Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.m
 | 21 dic | Python I: variables, tipos y condicionales; clasificador de puertos con el estado de Nmap y lectura de errores (`NameError`, `ValueError`) | [2026-12-21](docs/notas/2026-12-21.md) |
 | 22 dic | Python II: listas (índices, slicing y métodos), bucles `for`, diccionarios con `.get()` y resumen de un escaneo por estado (hecha el 24 dic) | [2026-12-22](docs/notas/2026-12-22.md) |
 | 23 dic | Python III: funciones (`def`, `return`), lectura y escritura de archivos con `with open()`, `split()` y filtro de puertos abiertos (hecha el 27 dic) | [2026-12-23](docs/notas/2026-12-23.md) |
+| 26 dic | Python IV: módulo `socket` (en preparación) | [2026-12-26](docs/notas/2026-12-26.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
