@@ -87,6 +87,7 @@ Detalle y pendientes: [entregable de la etapa 1](etapa1-redes-linux/entregable.m
 | 22 dic | Python II: listas (índices, slicing y métodos), bucles `for`, diccionarios con `.get()` y resumen de un escaneo por estado (hecha el 24 dic) | [2026-12-22](docs/notas/2026-12-22.md) |
 | 23 dic | Python III: funciones (`def`, `return`), lectura y escritura de archivos con `with open()`, `split()` y filtro de puertos abiertos (hecha el 27 dic) | [2026-12-23](docs/notas/2026-12-23.md) |
 | 26 dic | Python IV: módulo `socket`, prueba de puertos con `connect_ex()` y `settimeout()`, banner de SSH y función `puerto_abierto` (hecha el 28 dic) | [2026-12-26](docs/notas/2026-12-26.md) |
+| 28 dic | Python V: escáner de puertos v1 (en preparación) | [2026-12-28](docs/notas/2026-12-28.md) |
 
 Comandos usados en todas las sesiones: [guía de comandos](docs/guia-comandos.md).
 
